@@ -64,7 +64,7 @@ Everyone is welcome to use DayCal, change it, share it and help make it better. 
 
 ## License
 
-Free for everyone, but **not for making money**:
+Free for everyone, but **don't turn it into a business**:
 
 - **Code:** [PolyForm Noncommercial 1.0.0](LICENSE.md). Use, change and share it for any noncommercial purpose.
 - **Quotes, designs and images, including the wallpapers it draws:** [CC BY-NC-SA 4.0](LICENSE-ARTWORK.txt). Share and adapt them noncommercially, give credit, and share your version under the same license.
