@@ -1,0 +1,10 @@
+[Unit]
+Description=DayCal: show today's wallpaper
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/omarchy/plugins/daycal.wallpaper/daycal refresh
+
+[Install]
+WantedBy=graphical-session.target
