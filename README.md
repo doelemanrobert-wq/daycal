@@ -39,6 +39,7 @@ macOS can only set the wallpaper of the Space in view. To update the others, the
 | --- | --- |
 | `app/` | The menu bar app: setting, restoring and caching wallpapers |
 | `engine/` | The drawing engine: scenes, palettes, dark mode, layout per screen shape |
+| `linux/` | Handover and reference images for a Linux version (not built yet) |
 | `engine/quotes.txt` | The quotes, grouped by scene |
 | `engine/calendar.swift` | Finds the special days of any year |
 | `engine/specials.txt` | Special days, with their own scene, colors and quote |
@@ -56,3 +57,16 @@ These do not change your desktop:
 ```bash
 ./DayCal.app/Contents/MacOS/DayCal --selftest /tmp
 ```
+
+## Contribute
+
+Everyone is welcome to use DayCal, change it, share it and help make it better. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Free for everyone, but **not for making money**:
+
+- **Code:** [PolyForm Noncommercial 1.0.0](LICENSE.md). Use, change and share it for any noncommercial purpose.
+- **Quotes, designs and images, including the wallpapers it draws:** [CC BY-NC-SA 4.0](LICENSE-ARTWORK.txt). Share and adapt them noncommercially, give credit, and share your version under the same license.
+
+The source is open for everyone to read and improve. Because commercial use is not allowed, this is formally called "source available" and not "open source" as the Open Source Initiative defines it.

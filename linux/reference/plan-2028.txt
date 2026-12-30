@@ -1,0 +1,366 @@
+1|2028-01-01|Saturday|window|paper|1|-|1|New Year's Day|Day one. Nothing has gone wrong yet.
+2|2028-01-02|Sunday|kite|cobalt|0|flip|1||A tangled line is still a line.
+3|2028-01-03|Monday|spiral|stone|3|-|0||It gets bigger if you keep going.
+4|2028-01-04|Tuesday|clock|night|2|-|3||Five minutes is a perfectly good start.
+5|2028-01-05|Wednesday|bicycle|ice|1|flip|0||The best meeting room has two wheels.
+6|2028-01-06|Thursday|balance|graphite|2|-|5||Nobody claps for balance. Enjoy it anyway.
+7|2028-01-07|Friday|fan|snow|0|flip|5||Same shape, new angle.
+8|2028-01-08|Saturday|dots|petrol|2|-|0||Big picture, small dots.
+9|2028-01-09|Sunday|waves|night|0|-|2||Float for a minute.
+10|2028-01-10|Monday|radio|stone|2|-|3||Tune in to one thing.
+11|2028-01-11|Tuesday|planet|graphite|3|-|0||Small dot. Big opinions.
+12|2028-01-12|Wednesday|record|ice|2|flip|3||Play side B today.
+13|2028-01-13|Thursday|cradle|petrol|1|-|3||Click. Clack. Progress.
+14|2028-01-14|Friday|fish|snow|2|flip|1||Make a splash, then act natural.
+15|2028-01-15|Saturday|hill|night|1|-|1||Momentum loves company.
+16|2028-01-16|Sunday|coffee|stone|3|flip|5||Today is served hot.
+17|2028-01-17|Monday|window|cobalt|2|-|3|Blue Monday|It is only blue. And blue is a great color.
+18|2028-01-18|Tuesday|flower|ice|0|-|0||Nobody tells a tulip to hurry.
+19|2028-01-19|Wednesday|mountains|graphite|2|-|2||Mountains never rush and still arrive.
+20|2028-01-20|Thursday|dominoes|paper|0|flip|5||Tip the first one gently.
+21|2028-01-21|Friday|ring|night|2|-|0||Complete is overrated. Continue.
+22|2028-01-22|Saturday|sunrise|lilac|0|flip|2||Rise first. Shine when ready.
+23|2028-01-23|Sunday|boat|petrol|3|-|1||Go where the phone has no signal.
+24|2028-01-24|Monday|mobile|stone|1|-|5||Drift, but on purpose.
+25|2028-01-25|Tuesday|phases|cobalt|0|-|3||The dark side is mostly storage.
+26|2028-01-26|Wednesday|balloon|paper|3|flip|2||Lighter is a direction.
+27|2028-01-27|Thursday|arches|snow|1|-|2||Leave the door open for someone.
+28|2028-01-28|Friday|rainbow|night|3|flip|1||More color. Fewer meetings.
+29|2028-01-29|Saturday|eclipse|ice|1|-|3||Somewhere between yes and no lives maybe.
+30|2028-01-30|Sunday|bars|petrol|0|-|0||Up and down is how music looks.
+31|2028-01-31|Monday|skyline|lilac|2|-|4||Take the scenic route home.
+32|2028-02-01|Tuesday|strings|burgundy|0|-|3||Look long enough and it starts to move.
+33|2028-02-02|Wednesday|stairs|peach|3|flip|0||One step. Then look how high you are.
+34|2028-02-03|Thursday|umbrella|night|2|-|3||Rain is just confetti for plants.
+35|2028-02-04|Friday|lamps|ice|3|-|1||Glow, but save some for the evening.
+36|2028-02-05|Saturday|tower|cobalt|2|-|5||Stack small wins.
+37|2028-02-06|Sunday|capsules|paper|3|flip|1||Take one good idea, twice daily.
+38|2028-02-07|Monday|plane|aubergine|0|flip|4||Fold it. Throw it. See what happens.
+39|2028-02-08|Tuesday|window|peach|2|-|5||Today comes with a view.
+40|2028-02-09|Wednesday|tiles|night|0|flip|3||Play is just research with better shoes.
+41|2028-02-10|Thursday|kite|stone|2|-|4||Look up more often.
+42|2028-02-11|Friday|clock|cobalt|0|-|1||The clock is round so you can go again.
+43|2028-02-12|Saturday|dominoes|ice|1|flip|4||Little nudge, big applause.
+44|2028-02-13|Sunday|flower|aubergine|2|-|5||Water yourself too.
+45|2028-02-14|Monday|heart|blush|3|flip|4|Valentine's Day|One square, two circles, a lot of feeling.
+46|2028-02-15|Tuesday|waves|stone|2|-|5||The sea has never once been late.
+47|2028-02-16|Wednesday|fish|cobalt|0|flip|5||Big fish, small worries.
+48|2028-02-17|Thursday|planet|burgundy|2|-|0||Space is mostly room to think.
+49|2028-02-18|Friday|bicycle|peach|1|flip|3||Pedal first, philosophize later.
+50|2028-02-19|Saturday|arches|night|2|-|0||There is always another way in.
+51|2028-02-20|Sunday|fan|paper|3|flip|4||Turn slightly. Try again.
+52|2028-02-21|Monday|mountains|cobalt|1|-|4||From up there, the inbox looks tiny.
+53|2028-02-22|Tuesday|strings|aubergine|2|flip|5||Tension makes the music.
+54|2028-02-23|Wednesday|balloon|ice|1|flip|0||The best route is the one with a breeze.
+55|2028-02-24|Thursday|stairs|night|3|-|3||Take the stairs. The view improves.
+56|2028-02-25|Friday|sunrise|paper|1|flip|0||Another free sunrise. No subscription needed.
+57|2028-02-26|Saturday|rainbow|burgundy|0|flip|5||There is room under here for everyone.
+58|2028-02-27|Sunday|bars|cobalt|1|-|5||Growth comes in uneven pieces.
+59|2028-02-28|Monday|radio|peach|0|-|2||Turn down the noise. Keep the music.
+60|2028-02-29|Tuesday|lamps|night|1|flip|5||Good light makes good decisions.
+61|2028-03-01|Wednesday|spiral|butter|2|-|1||Growing means turning a corner, again.
+62|2028-03-02|Thursday|skyline|forest|1|-|5||Look above the shop signs.
+63|2028-03-03|Friday|mobile|lilac|2|-|2||Even stillness has moving parts.
+64|2028-03-04|Saturday|boat|cobalt|0|flip|2||Drifting counts if you enjoy the view.
+65|2028-03-05|Sunday|capsules|meadow|3|flip|2||Lean into it.
+66|2028-03-06|Monday|window|sky|1|-|5||Good light, low effort.
+67|2028-03-07|Tuesday|coffee|forest|3|-|0||First, coffee. Then, opinions.
+68|2028-03-08|Wednesday|cradle|mint|0|-|2||Be the ball that moves the others.
+69|2028-03-09|Thursday|plane|cobalt|3|flip|1||Not lost. Doing a loop.
+70|2028-03-10|Friday|umbrella|paper|1|-|0||Let it pour. We have soup.
+71|2028-03-11|Saturday|dots|lilac|3|-|0||One small dot can hold the whole room.
+72|2028-03-12|Sunday|tiles|forest|1|flip|0||It looked random until you stepped back.
+73|2028-03-13|Monday|record|meadow|2|flip|5||Today has a good beat.
+74|2028-03-14|Tuesday|pi|ultraviolet|3|-|5|Pi Day, 3.14|Irrational, endless and still well rounded.
+75|2028-03-15|Wednesday|phases|peach|2|-|4||Coming and going is part of the job.
+76|2028-03-16|Thursday|eclipse|cobalt|3|flip|4||Two views make one better picture.
+77|2028-03-17|Friday|hill|lilac|1|-|5||Push a bit, coast a bit.
+78|2028-03-18|Saturday|ring|forest|2|flip|2||Stay in the loop. Skip the meeting.
+79|2028-03-19|Sunday|tower|mint|3|-|3||One more block is always tempting.
+80|2028-03-20|Monday|balance|sky|0|flip|3|First day of spring|Day and night, finally agreeing on something.
+81|2028-03-21|Tuesday|balloon|cobalt|1|-|4||Hot air can be useful.
+82|2028-03-22|Wednesday|spiral|peach|0|flip|0||Every step holds all the earlier ones.
+83|2028-03-23|Thursday|sunrise|forest|2|flip|2||Every morning is a soft launch.
+84|2028-03-24|Friday|lamps|paper|3|-|3||Somebody left the hope on.
+85|2028-03-25|Saturday|kite|lilac|2|flip|1||The string is what makes it fly.
+86|2028-03-26|Sunday|stairs|cobalt|1|-|0||Next level, no elevator.
+87|2028-03-27|Monday|planet|sky|2|flip|3||Be someone's favorite moon.
+88|2028-03-28|Tuesday|waves|forest|0|-|0||Make waves. Small ones are fine.
+89|2028-03-29|Wednesday|bicycle|mint|2|flip|3||Shift down. Look around.
+90|2028-03-30|Thursday|arches|butter|0|-|5||The next room is waiting.
+91|2028-03-31|Friday|rainbow|cobalt|1|flip|0||Layers take time. So do you.
+92|2028-04-01|Saturday|odd|butter|2|-|5|April Fools' Day|Nothing unusual about this wallpaper.
+93|2028-04-02|Sunday|umbrella|ultraviolet|3|flip|1||No bad weather, only sad socks.
+94|2028-04-03|Monday|dots|blush|0|-|3||Connect them any way you like.
+95|2028-04-04|Tuesday|fan|vermilion|3|flip|2||Unfold one thing at a time.
+96|2028-04-05|Wednesday|dominoes|lilac|1|-|4||One thing leads to a lovely mess.
+97|2028-04-06|Thursday|boat|sky|3|flip|5||Pack light. Pack snacks.
+98|2028-04-07|Friday|mobile|ultraviolet|1|flip|4||Light things need good knots.
+99|2028-04-08|Saturday|phases|mint|0|-|3||Even the moon takes days off.
+100|2028-04-09|Sunday|record|vermilion|1|-|5||Put the needle down and begin.
+101|2028-04-10|Monday|balance|butter|0|flip|1||Rest counts as weight too.
+102|2028-04-11|Tuesday|radio|sky|1|-|2||Useful can be beautiful too.
+103|2028-04-12|Wednesday|rocket|night|3|flip|5|First human in space, 1961|Someone once went to work and left the planet.
+104|2028-04-13|Thursday|tower|blush|2|-|2||Wobbly is still standing.
+105|2028-04-14|Friday|ring|vermilion|0|flip|2||What goes around deserves a wave.
+106|2028-04-15|Saturday|flower|lilac|2|flip|4||Bloom first, explain later.
+107|2028-04-16|Sunday|egg|mint|3|-|4|Easter Sunday|Look behind the sofa. Then behind the other sofa.
+108|2028-04-17|Monday|window|ultraviolet|2|-|4||A little sun on the wall is enough.
+109|2028-04-18|Tuesday|bars|butter|3|flip|1||Average days hold up the good ones.
+110|2028-04-19|Wednesday|coffee|vermilion|0|-|5||A warm cup is a small meeting with yourself.
+111|2028-04-20|Thursday|mountains|blush|2|flip|1||The view charges by the step.
+112|2028-04-21|Friday|eclipse|mint|1|-|0||Find common ground, then dance on it.
+113|2028-04-22|Saturday|hill|ultraviolet|2|-|3||Every day moves the ball.
+114|2028-04-23|Sunday|clock|lilac|0|-|2||Slow is also a tempo.
+115|2028-04-24|Monday|strings|meadow|3|flip|3||Simple parts. Surprising whole.
+116|2028-04-25|Tuesday|fish|vermilion|2|-|3||Plenty of sea. Take your time.
+117|2028-04-26|Wednesday|capsules|blush|1|-|2||Go bold at an angle.
+118|2028-04-27|Thursday|crown|vermilion-orange|0|flip|4|King's Day|Wear orange. Sell your old toys. Wave.
+119|2028-04-28|Friday|tiles|ultraviolet|2|-|4||One tile a day still makes a floor.
+120|2028-04-29|Saturday|skyline|butter|1|-|1||Say hi to a neighbor today.
+121|2028-04-30|Sunday|plane|vermilion|3|-|5||Fly first. Tidy up later.
+122|2028-05-01|Monday|balance|meadow|1|flip|2||Weigh it once. Then decide.
+123|2028-05-02|Tuesday|cradle|forest|3|-|5||Energy never gets lost. Only keys do.
+124|2028-05-03|Wednesday|radio|mint|2|-|1||Fewer buttons. Better days.
+125|2028-05-04|Thursday|candle|graphite|3|-|4|Remembrance Day|20:00. Two minutes of silence.
+126|2028-05-05|Friday|birds|sky|1|flip|4|Liberation Day|Free is a verb too.
+127|2028-05-06|Saturday|tower|peach|3|-|0||Top it off with something silly.
+128|2028-05-07|Sunday|fan|ultraviolet|1|flip|3||Spread out a little.
+129|2028-05-08|Monday|mobile|blush|2|-|0||A little air between things helps.
+130|2028-05-09|Tuesday|dots|cobalt|1|flip|1||Be the dot that changes color.
+131|2028-05-10|Wednesday|dominoes|mint|2|-|4||The first one is the only hard one.
+132|2028-05-11|Thursday|window|forest|3|-|0||Warm on this side.
+133|2028-05-12|Friday|mountains|sky|0|flip|3||Stop halfway and call it a viewpoint.
+134|2028-05-13|Saturday|waves|ultraviolet|2|-|4||Deep down it is always calm.
+135|2028-05-14|Sunday|flower|blush|3|flip|2|Mother's Day|Call her. She already knows why.
+136|2028-05-15|Monday|kite|meadow|2|-|0||Light things go far.
+137|2028-05-16|Tuesday|spiral|cobalt|1|flip|4||Snails were right about this.
+138|2028-05-17|Wednesday|bars|mint|3|-|2||Measure less. Notice more.
+139|2028-05-18|Thursday|tiles|paper|1|flip|2|Walter Gropius, born 1883|Circle, square, triangle. Thank you, Walter.
+140|2028-05-19|Friday|ring|blush|2|-|4||The end looks a lot like a start.
+141|2028-05-20|Saturday|radio|stone|1|-|3|Dieter Rams, born 1932|Take one thing away today. Then admire what is left.
+142|2028-05-21|Sunday|eclipse|ultraviolet|0|-|1||Borrow someone's point of view.
+143|2028-05-22|Monday|phases|butter|1|-|4||Change a little every night.
+144|2028-05-23|Tuesday|capsules|cobalt|2|-|3||Many lanes. No traffic.
+145|2028-05-24|Wednesday|cradle|peach|0|flip|1||Someone has to swing first.
+146|2028-05-25|Thursday|strings|forest|3|flip|5||A curve is many small decisions.
+147|2028-05-26|Friday|plane|meadow|1|flip|0||Some of the best work starts on scrap paper.
+148|2028-05-27|Saturday|clock|butter|2|-|5||Nobody ever regretted a nap at three.
+149|2028-05-28|Sunday|rainbow|ultraviolet|1|flip|0||Rain did the hard part.
+150|2028-05-29|Monday|boat|peach|3|flip|3||Every map starts with a wet foot.
+151|2028-05-30|Tuesday|lamps|cobalt|2|-|2||Light the table, invite the people.
+152|2028-05-31|Wednesday|balance|mint|1|-|2||Work on one end, lunch on the other.
+153|2028-06-01|Thursday|record|petrol|2|-|2||Dance like the blinds are closed.
+154|2028-06-02|Friday|balloon|sky|3|-|4||Rise above it. Bring a sweater.
+155|2028-06-03|Saturday|fish|ultraviolet|1|-|4||Swim past it.
+156|2028-06-04|Sunday|arches|cobalt|0|flip|3||Walk in like you designed the place.
+157|2028-06-05|Monday|coffee|peach|1|-|1||Refill as needed.
+158|2028-06-06|Tuesday|umbrella|petrol|0|-|3||Every cloud has other plans tomorrow.
+159|2028-06-07|Wednesday|sunrise|sky|2|flip|4||Up again. That is the whole trick.
+160|2028-06-08|Thursday|tiles|mint|3|-|3||Nothing is out of place if you design the place.
+161|2028-06-09|Friday|stairs|dusk|1|flip|5||Bounce a little on the way up.
+162|2028-06-10|Saturday|skyline|ultraviolet|3|-|1||Home is the window you look for first.
+163|2028-06-11|Sunday|planet|peach|2|flip|4||Gravity is just a very loyal friend.
+164|2028-06-12|Monday|flower|petrol|3|flip|2||Some ideas only open in warm rooms.
+165|2028-06-13|Tuesday|hill|cobalt|2|-|1||Keep rolling.
+166|2028-06-14|Wednesday|dominoes|dusk|3|flip|5||Stand clear. Progress coming through.
+167|2028-06-15|Thursday|spiral|sky|1|-|3||Start tiny. Keep turning.
+168|2028-06-16|Friday|capsules|vermilion|2|-|2||Side effects may include smiling.
+169|2028-06-17|Saturday|eclipse|peach|0|flip|3||Good company adds a color.
+170|2028-06-18|Sunday|bicycle|petrol|2|-|5|Father's Day|He ran behind the bike and let go at the right moment.
+171|2028-06-19|Monday|mobile|dusk|3|flip|5||Everything hangs together, somehow.
+172|2028-06-20|Tuesday|bigsun|sky|2|flip|5|First day of summer|The longest day. Use all of it.
+173|2028-06-21|Wednesday|window|vermilion|0|-|0||Open the curtains. Open the day.
+174|2028-06-22|Thursday|balance|peach|1|flip|4||If it tips, call it a dance.
+175|2028-06-23|Friday|boat|ultraviolet|0|-|0||Adjust the sail and skip the drama.
+176|2028-06-24|Saturday|kite|dusk|1|-|3||Run a few steps. Then trust the air.
+177|2028-06-25|Sunday|arches|petrol|0|flip|3||Small opening. Large view.
+178|2028-06-26|Monday|balloon|mint|1|-|5||Drop something heavy today.
+179|2028-06-27|Tuesday|waves|vermilion|3|-|4||Low tide is not a failure.
+180|2028-06-28|Wednesday|tower|sky|2|-|4||Good foundations are rarely photographed.
+181|2028-06-29|Thursday|mountains|ultraviolet|0|flip|5||Big things look blue from far away.
+182|2028-06-30|Friday|fan|peach|1|-|0||A closed fan cools nobody.
+183|2028-07-01|Saturday|half|cobalt|3|-|0|Middle of the year|Halfway at midnight. 183 days done, 183 to go.
+184|2028-07-02|Sunday|sunrise|meadow|1|flip|5||Begin low. Aim wide.
+185|2028-07-03|Monday|tiles|petrol|3|-|2||The rule was there to be turned ninety degrees.
+186|2028-07-04|Tuesday|bars|sky|2|flip|5||Peak later. It is more elegant.
+187|2028-07-05|Wednesday|radio|vermilion|0|-|1||Make it simple. Then stop.
+188|2028-07-06|Thursday|phases|dusk|3|-|2||It is only a phase. Enjoy it.
+189|2028-07-07|Friday|fish|butter|2|flip|4||Deep thoughts, shallow water.
+190|2028-07-08|Saturday|ring|cobalt|3|flip|2||Round things rarely hold grudges.
+191|2028-07-09|Sunday|bicycle|meadow|2|-|2||Headwind is free training.
+192|2028-07-10|Monday|stairs|ultraviolet|0|flip|5||Skip a step if nobody is watching.
+193|2028-07-11|Tuesday|record|dusk|2|-|3||Thirty-three turns a minute is fast enough.
+194|2028-07-12|Wednesday|umbrella|butter|1|-|2||Puddles are free entertainment.
+195|2028-07-13|Thursday|skyline|vermilion|2|-|2||Big cities are built from small rooms.
+196|2028-07-14|Friday|strings|sky|1|-|1||Every line is on its way somewhere.
+197|2028-07-15|Saturday|coffee|ultraviolet|0|-|5||Take a break before it takes you.
+198|2028-07-16|Sunday|dots|dusk|1|flip|0||Stand out gently.
+199|2028-07-17|Monday|lamps|petrol|2|-|0||Leave a light on for your ideas.
+200|2028-07-18|Tuesday|hill|peach|1|-|2||You are exactly this far, and that is far.
+201|2028-07-19|Wednesday|flower|meadow|2|flip|5||A garden is optimism with dirt on it.
+202|2028-07-20|Thursday|moonlanding|night|0|-|1|Moon landing, 1969|Pack a flag, just in case.
+203|2028-07-21|Friday|rainbow|butter|3|-|3||Loud colors, quiet confidence.
+204|2028-07-22|Saturday|plane|petrol|0|-|0||Send it.
+205|2028-07-23|Sunday|clock|sky|1|-|5||Be early for something fun.
+206|2028-07-24|Monday|planet|vermilion|3|-|0||Find your orbit. Wave at the others.
+207|2028-07-25|Tuesday|cradle|cobalt|1|flip|5||Pass it on.
+208|2028-07-26|Wednesday|arches|peach|2|-|1||Look further in.
+209|2028-07-27|Thursday|tiles|dusk|3|flip|3||Turn one piece and the whole room changes.
+210|2028-07-28|Friday|eclipse|petrol|2|flip|2||The best part is where you overlap.
+211|2028-07-29|Saturday|boat|butter|1|flip|2||Let the wind do some of the work.
+212|2028-07-30|Sunday|bicycle|ultraviolet|3|-|3||Two wheels, zero passwords.
+213|2028-07-31|Monday|tower|meadow|2|flip|2||Build it. Admire it. Do not sneeze.
+214|2028-08-01|Tuesday|sunrise|olive|0|-|3||Start warm.
+215|2028-08-02|Wednesday|record|terracotta|2|flip|1||Round and round, and never the same.
+216|2028-08-03|Thursday|fan|cobalt|3|-|3||Range is a beautiful thing.
+217|2028-08-04|Friday|window|dusk|2|-|4||Make space and light will find it.
+218|2028-08-05|Saturday|coffee|petrol|1|-|0||One cup of courage, no sugar.
+219|2028-08-06|Sunday|balloon|olive|2|flip|1||Warm air and a basket of courage.
+220|2028-08-07|Monday|capsules|terracotta|0|-|5||A little slant makes it interesting.
+221|2028-08-08|Tuesday|kite|vermilion|2|flip|2||You need the wind you complain about.
+222|2028-08-09|Wednesday|radio|butter|0|-|1||Find your frequency.
+223|2028-08-10|Thursday|dots|sky|2|-|1||Spot the good one.
+224|2028-08-11|Friday|phases|petrol|1|-|5||Half is also beautiful.
+225|2028-08-12|Saturday|mountains|olive|2|flip|0||Up is just forward with ambition.
+226|2028-08-13|Sunday|mobile|peach|1|-|5||Find the point where it all balances.
+227|2028-08-14|Monday|rainbow|vermilion|3|flip|3||Build it one band at a time.
+228|2028-08-15|Tuesday|skyline|terracotta|2|-|0||The city hums. Hum back.
+229|2028-08-16|Wednesday|lamps|dusk|3|flip|5||Bright idea. Low voltage.
+230|2028-08-17|Thursday|spiral|petrol|2|-|5||Same corner, higher floor.
+231|2028-08-18|Friday|waves|peach|1|-|1||Let it roll.
+232|2028-08-19|Saturday|cradle|vermilion|3|flip|2||What you start will knock on other doors.
+233|2028-08-20|Sunday|bicycle|butter|2|flip|0||Take the bike. Arrive awake.
+234|2028-08-21|Monday|ring|olive|3|flip|2||Roll with it, literally.
+235|2028-08-22|Tuesday|plane|dusk|0|-|0||A loop is just the scenic route.
+236|2028-08-23|Wednesday|umbrella|cobalt|3|-|1||Bring your own weather.
+237|2028-08-24|Thursday|clock|peach|2|-|0||Time flies. You choose the snacks.
+238|2028-08-25|Friday|stairs|vermilion|3|-|4||Up is a habit.
+239|2028-08-26|Saturday|flower|sky|2|-|5||Grow at the speed of flowers.
+240|2028-08-27|Sunday|bars|dusk|3|flip|1||You are allowed to have a low one.
+241|2028-08-28|Monday|fish|olive|0|flip|2||Memory of a goldfish, heart of a whale.
+242|2028-08-29|Tuesday|planet|butter|2|-|0||Keep a little distance and look again.
+243|2028-08-30|Wednesday|hill|petrol|3|-|5||Uphill builds the legs. Downhill builds the smile.
+244|2028-08-31|Thursday|dominoes|peach|1|flip|2||Set it up well, then enjoy the noise.
+245|2028-09-01|Friday|balance|burgundy|2|-|3||Steady is made of tiny wobbles.
+246|2028-09-02|Saturday|strings|dusk|0|flip|0||Pull one thread and see.
+247|2028-09-03|Sunday|sunrise|terracotta|1|flip|2||Early light flatters every plan.
+248|2028-09-04|Monday|eclipse|forest|0|-|0||Shadows only prove there is light.
+249|2028-09-05|Tuesday|capsules|butter|3|flip|2||Fresh color, no prescription.
+250|2028-09-06|Wednesday|radio|olive|1|-|5||Quiet design speaks clearly.
+251|2028-09-07|Thursday|dots|stone|3|flip|5||Every crowd is made of ones.
+252|2028-09-08|Friday|mobile|paper|2|-|0||Move one thing and all of it moves.
+253|2028-09-09|Saturday|waves|burgundy|1|-|5||Come back in waves.
+254|2028-09-10|Sunday|lamps|butter|3|flip|4||You do not need the whole room lit to begin.
+255|2028-09-11|Monday|boat|forest|2|-|1||The harbor will still be there.
+256|2028-09-12|Tuesday|kite|terracotta|3|flip|3||Let out a bit more rope.
+257|2028-09-13|Wednesday|bicycle|olive|1|-|4||Coast when you can.
+258|2028-09-14|Thursday|tiles|stone|0|flip|5||Small squares. Big plans.
+259|2028-09-15|Friday|arches|burgundy|1|-|0||Curiosity is a very good key.
+260|2028-09-16|Saturday|window|butter|3|-|4||Stand where the sun lands.
+261|2028-09-17|Sunday|umbrella|terracotta|0|flip|0||Share your umbrella. Make a friend.
+262|2028-09-18|Monday|ring|petrol|2|-|2||Leave the middle open.
+263|2028-09-19|Tuesday|tower|dusk|0|flip|5||Height is just patience, piled up.
+264|2028-09-20|Wednesday|stairs|burgundy|1|flip|0||Small steps make the best noise.
+265|2028-09-21|Thursday|balloon|stone|3|-|0||Lift off a little.
+266|2028-09-22|Friday|leaves|terracotta|2|-|5|First day of autumn|Let go beautifully.
+267|2028-09-23|Saturday|planet|petrol|3|-|0||Today's trip: 2.6 million kilometers, seat included.
+268|2028-09-24|Sunday|mountains|paper|1|flip|0||Climb something, even if it is only the stairs.
+269|2028-09-25|Monday|fan|butter|3|-|1||Open up. There is more of you.
+270|2028-09-26|Tuesday|coffee|olive|1|flip|5||Brew now. Worry decaf.
+271|2028-09-27|Wednesday|spiral|terracotta|0|-|2||Nature does the math quietly.
+272|2028-09-28|Thursday|balance|petrol|2|-|0||Put something nice on the other side.
+273|2028-09-29|Friday|fish|paper|1|-|2||Blow bubbles in serious places.
+274|2028-09-30|Saturday|rainbow|forest|3|flip|2||Good things repeat with small changes.
+275|2028-10-01|Sunday|strings|olive|0|flip|0||Connect the unlikely things.
+276|2028-10-02|Monday|plane|terracotta|3|-|1||Every good idea needs a crease or two.
+277|2028-10-03|Tuesday|bars|vermilion|1|flip|4||Some days are short bars. It is still a chart.
+278|2028-10-04|Wednesday|cat|peach|3|-|3|World Animal Day|You work for the cat. The cat is satisfied.
+279|2028-10-05|Thursday|hill|aubergine|0|-|3||The hill does not know your deadline.
+280|2028-10-06|Friday|cradle|paper|2|flip|5||Kindness has excellent momentum.
+281|2028-10-07|Saturday|clock|olive|3|-|5||Do it now, or do it happily later.
+282|2028-10-08|Sunday|flower|terracotta|1|-|2||Roots are doing overtime.
+283|2028-10-09|Monday|dominoes|forest|3|flip|0||Be careful what you lean on.
+284|2028-10-10|Tuesday|phases|burgundy|1|-|4||Be new once a month.
+285|2028-10-11|Wednesday|record|paper|3|flip|5||Turn it over. There is more.
+286|2028-10-12|Thursday|skyline|rust|0|-|3||Somebody up there is dancing in the kitchen.
+287|2028-10-13|Friday|ladder|aubergine|1|-|4|Friday the 13th|Walk around the ladder. Pet the cat.
+288|2028-10-14|Saturday|capsules|forest|2|-|2||Find a direction and commit.
+289|2028-10-15|Sunday|tiles|terracotta|1|-|3||A pattern is a habit you can see.
+290|2028-10-16|Monday|sunrise|burgundy|3|-|2||The light is already doing its part.
+291|2028-10-17|Tuesday|mobile|vermilion|0|flip|0||Leave room for the breeze.
+292|2028-10-18|Wednesday|umbrella|rust|1|-|5||It is dry in here.
+293|2028-10-19|Thursday|ring|aubergine|0|flip|5||Go around again, better this time.
+294|2028-10-20|Friday|mountains|terracotta|2|-|5||Take the long way. Bring cheese.
+295|2028-10-21|Saturday|radio|forest|3|-|1||Turn one knob at a time.
+296|2028-10-22|Sunday|window|olive|1|-|2||Follow the bright patch across the floor.
+297|2028-10-23|Monday|dots|paper|3|flip|0||Zoom out. It makes sense from there.
+298|2028-10-24|Tuesday|plane|burgundy|2|-|5||Soft landings are a skill.
+299|2028-10-25|Wednesday|coffee|terracotta|0|-|1||Sip slowly. The world can hold.
+300|2028-10-26|Thursday|rainbow|graphite|3|flip|1||Pick a stripe and follow it.
+301|2028-10-27|Friday|lamps|rust|0|flip|4||Switch on something you love.
+302|2028-10-28|Saturday|cradle|olive|1|flip|3||Let go at the right moment.
+303|2028-10-29|Sunday|bicycle|aubergine|3|flip|3||Balance comes from moving.
+304|2028-10-30|Monday|waves|terracotta|2|-|2||Salt water fixes a surprising amount.
+305|2028-10-31|Tuesday|pumpkin|night|1|flip|4|Halloween|Open the door. It is probably a neighbor.
+306|2028-11-01|Wednesday|dominoes|burgundy|2|-|3||Start something that finishes itself.
+307|2028-11-02|Thursday|fish|stone|3|flip|3||Go against the current. Say hello to everyone.
+308|2028-11-03|Friday|record|olive|2|-|5||A scratch is just a memory with rhythm.
+309|2028-11-04|Saturday|spiral|paper|0|flip|0||Go outward from what you know.
+310|2028-11-05|Sunday|clock|aubergine|1|-|2||Now is a very good time.
+311|2028-11-06|Monday|flower|burgundy|2|flip|0||Stand tall. Lean toward the light.
+312|2028-11-07|Tuesday|phases|stone|0|-|1||Whole again soon.
+313|2028-11-08|Wednesday|balloon|petrol|3|-|1||No rush up here.
+314|2028-11-09|Thursday|bars|paper|1|flip|2||Not everything has to go up and to the right.
+315|2028-11-10|Friday|arches|olive|0|-|4||Every door was once just a wall with an idea.
+316|2028-11-11|Saturday|lantern|aubergine|1|flip|5|Saint Martin's Day|Small lights make the dark worth walking through.
+317|2028-11-12|Sunday|fan|graphite|0|-|1||Look at it from nine sides.
+318|2028-11-13|Monday|stairs|rust|1|flip|0||Hop, pause, repeat.
+319|2028-11-14|Tuesday|skyline|paper|0|-|0||Every lit window is someone's story.
+320|2028-11-15|Wednesday|eclipse|olive|2|-|1||Meet in the middle. Bring cake.
+321|2028-11-16|Thursday|strings|stone|0|-|0||Straight lines can still make a curve.
+322|2028-11-17|Friday|kite|petrol|2|flip|0||Go fly something.
+323|2028-11-18|Saturday|planet|night|1|-|4||Everything important goes around again.
+324|2028-11-19|Sunday|hill|paper|3|-|5||Slow rolling is still rolling.
+325|2028-11-20|Monday|boat|burgundy|0|flip|4||Small boat, wide water, good mood.
+326|2028-11-21|Tuesday|tower|graphite|1|flip|1||Put the heavy things at the bottom.
+327|2028-11-22|Wednesday|balance|stone|2|flip|2||A good day needs a counterweight.
+328|2028-11-23|Thursday|window|night|1|-|2||Let some light in.
+329|2028-11-24|Friday|sunrise|aubergine|2|-|0||The sun shows up without checking its inbox.
+330|2028-11-25|Saturday|rainbow|paper|1|flip|3||Some days deserve all the crayons.
+331|2028-11-26|Sunday|bicycle|burgundy|0|flip|4||Ring the bell. It is good for you.
+332|2028-11-27|Monday|lamps|stone|1|flip|0||Shine on one thing at a time.
+333|2028-11-28|Tuesday|waves|rust|2|-|2||Go with it, but steer.
+334|2028-11-29|Wednesday|balloon|graphite|3|-|5||Wave at the tiny cars.
+335|2028-11-30|Thursday|clock|paper|0|-|0||There is time for a second cup.
+336|2028-12-01|Friday|capsules|burgundy|1|flip|5||Aim up and to the right, sometimes.
+337|2028-12-02|Saturday|bars|snow|2|-|4||Jump to the next one.
+338|2028-12-03|Sunday|cradle|aubergine|1|flip|0||Small push. Long echo.
+339|2028-12-04|Monday|fan|forest|3|-|0||Options look good on you.
+340|2028-12-05|Tuesday|letterS|vermilion|0|-|2|Sinterklaas|Eating chocolate letters counts as reading.
+341|2028-12-06|Wednesday|stairs|graphite|1|-|4||Each step used to be the top.
+342|2028-12-07|Thursday|dominoes|snow|3|flip|1||The last one never sees it coming.
+343|2028-12-08|Friday|eclipse|aubergine|1|-|2||Together makes a new shape.
+344|2028-12-09|Saturday|arches|ice|2|flip|2||Go through. It gets lighter.
+345|2028-12-10|Sunday|planet|cobalt|0|flip|5||You are travelling very fast right now. Well done.
+346|2028-12-11|Monday|record|forest|1|flip|2||Life sounds better in full albums.
+347|2028-12-12|Tuesday|fish|graphite|3|-|4||Just keep your gills on.
+348|2028-12-13|Wednesday|flower|snow|1|flip|1||Show your colors early.
+349|2028-12-14|Thursday|balance|vermilion|3|-|0||Balance is falling over, corrected in time.
+350|2028-12-15|Friday|ring|ice|1|flip|5||Big circle, small worries.
+351|2028-12-16|Saturday|tiles|cobalt|3|flip|5||Rearrange something today.
+352|2028-12-17|Sunday|kite|forest|0|-|5||Hold on loosely.
+353|2028-12-18|Monday|dots|snow|1|flip|2||Get closer. No, closer.
+354|2028-12-19|Tuesday|skyline|night|3|-|1||Not all those lights are working late.
+355|2028-12-20|Wednesday|coffee|ice|2|flip|3||Good ideas arrive by steam.
+356|2028-12-21|Thursday|longnight|night|3|-|0|First day of winter|The longest night. From here on, more light.
+357|2028-12-22|Friday|strings|vermilion|0|flip|4||Draw the line, then another one.
+358|2028-12-23|Saturday|plane|snow|2|flip|4||Point it at something far away.
+359|2028-12-24|Sunday|star|night|1|-|2|Christmas Eve|Somewhere, someone is still wrapping.
+360|2028-12-25|Monday|tree|snow|0|flip|2|Christmas Day|Stay in your pajamas. It is a tradition now.
+361|2028-12-26|Tuesday|gift|forest|3|flip|4|Second Christmas Day|Leftovers are also a gift.
+362|2028-12-27|Wednesday|umbrella|ice|1|flip|0||Stay under it or sing in it.
+363|2028-12-28|Thursday|boat|vermilion|0|flip|0||Calm is a kind of speed.
+364|2028-12-29|Friday|spiral|graphite|2|-|5||Curl up, then unfold.
+365|2028-12-30|Saturday|hill|snow|3|-|3||Look how much hill is behind you.
+366|2028-12-31|Sunday|fireworks|night|0|-|3|New Year's Eve|366 of 366. You did all of them.

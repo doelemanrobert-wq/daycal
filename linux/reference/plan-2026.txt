@@ -1,0 +1,365 @@
+1|2026-01-01|Thursday|window|night|0|-|3|New Year's Day|Day one. Nothing has gone wrong yet.
+2|2026-01-02|Friday|mobile|lilac|1|flip|3||Hang loose. Stay connected.
+3|2026-01-03|Saturday|ring|cobalt|3|flip|0||Leave the middle open.
+4|2026-01-04|Sunday|coffee|ice|0|flip|0||Brew now. Worry decaf.
+5|2026-01-05|Monday|umbrella|snow|3|-|0||Bring your own weather.
+6|2026-01-06|Tuesday|balloon|night|2|-|3||Lift off a little.
+7|2026-01-07|Wednesday|fish|stone|0|flip|2||Plenty of sea. Take your time.
+8|2026-01-08|Thursday|plane|graphite|1|-|2||Some of the best work starts on scrap paper.
+9|2026-01-09|Friday|phases|lilac|0|-|1||Whole again soon.
+10|2026-01-10|Saturday|tiles|petrol|1|flip|3||Nothing is out of place if you design the place.
+11|2026-01-11|Sunday|planet|snow|2|-|3||Gravity is just a very loyal friend.
+12|2026-01-12|Monday|bicycle|night|0|-|5||Take the bike. Arrive awake.
+13|2026-01-13|Tuesday|mountains|stone|2|flip|4||One boot, then the other boot.
+14|2026-01-14|Wednesday|spiral|cobalt|0|-|1||Every step holds all the earlier ones.
+15|2026-01-15|Thursday|stairs|lilac|3|-|5||Up is a habit.
+16|2026-01-16|Friday|skyline|snow|2|-|5||Every lit window is someone's story.
+17|2026-01-17|Saturday|strings|ice|1|-|2||Tension makes the music.
+18|2026-01-18|Sunday|hill|petrol|2|-|1||Keep rolling.
+19|2026-01-19|Monday|window|cobalt|1|-|5|Blue Monday|It is only blue. And blue is a great color.
+20|2026-01-20|Tuesday|rainbow|paper|0|flip|4||More color. Fewer meetings.
+21|2026-01-21|Wednesday|radio|graphite|2|-|5||Turn down the noise. Keep the music.
+22|2026-01-22|Thursday|flower|stone|1|flip|2||Water yourself too.
+23|2026-01-23|Friday|eclipse|ice|0|-|3||Good company adds a color.
+24|2026-01-24|Saturday|clock|cobalt|1|-|5||Time flies. You choose the snacks.
+25|2026-01-25|Sunday|kite|lilac|3|flip|1||Look up more often.
+26|2026-01-26|Monday|dots|paper|2|-|3||Be the dot that changes color.
+27|2026-01-27|Tuesday|balance|night|1|-|5||Put something nice on the other side.
+28|2026-01-28|Wednesday|cradle|stone|2|flip|3||Click. Clack. Progress.
+29|2026-01-29|Thursday|record|petrol|0|flip|3||Play side B today.
+30|2026-01-30|Friday|sunrise|ice|2|-|2||Up again. That is the whole trick.
+31|2026-01-31|Saturday|lamps|graphite|3|flip|1||Switch on something you love.
+32|2026-02-01|Sunday|fan|aubergine|2|-|1||Open up. There is more of you.
+33|2026-02-02|Monday|boat|peach|0|flip|3||The harbor will still be there.
+34|2026-02-03|Tuesday|arches|stone|2|flip|0||The next room is waiting.
+35|2026-02-04|Wednesday|capsules|burgundy|0|flip|4||Many lanes. No traffic.
+36|2026-02-05|Thursday|bars|blush|1|-|5||Growth comes in uneven pieces.
+37|2026-02-06|Friday|dominoes|aubergine|0|-|4||The last one never sees it coming.
+38|2026-02-07|Saturday|waves|peach|3|-|2||Salt water fixes a surprising amount.
+39|2026-02-08|Sunday|tower|cobalt|2|flip|2||Stack small wins.
+40|2026-02-09|Monday|window|paper|0|-|0||Good light, low effort.
+41|2026-02-10|Tuesday|mountains|night|1|flip|1||Mountains never rush and still arrive.
+42|2026-02-11|Wednesday|fish|ice|0|-|4||Make a splash, then act natural.
+43|2026-02-12|Thursday|stairs|burgundy|2|flip|5||Small steps make the best noise.
+44|2026-02-13|Friday|ladder|aubergine|0|flip|2|Friday the 13th|Walk around the ladder. Pet the cat.
+45|2026-02-14|Saturday|heart|blush|3|flip|4|Valentine's Day|One square, two circles, a lot of feeling.
+46|2026-02-15|Sunday|bicycle|cobalt|1|-|0||The best meeting room has two wheels.
+47|2026-02-16|Monday|coffee|peach|3|flip|1||Take a break before it takes you.
+48|2026-02-17|Tuesday|phases|burgundy|0|-|0||Half is also beautiful.
+49|2026-02-18|Wednesday|balance|stone|3|-|5||A good day needs a counterweight.
+50|2026-02-19|Thursday|rainbow|blush|1|flip|5||Layers take time. So do you.
+51|2026-02-20|Friday|cradle|aubergine|3|-|0||Pass it on.
+52|2026-02-21|Saturday|dots|ice|1|flip|4||Connect them any way you like.
+53|2026-02-22|Sunday|strings|night|3|flip|0||Simple parts. Surprising whole.
+54|2026-02-23|Monday|radio|peach|0|-|2||Make it simple. Then stop.
+55|2026-02-24|Tuesday|kite|cobalt|3|-|2||Go fly something.
+56|2026-02-25|Wednesday|balloon|blush|2|-|1||The best route is the one with a breeze.
+57|2026-02-26|Thursday|bars|burgundy|3|flip|4||Jump to the next one.
+58|2026-02-27|Friday|hill|paper|1|-|2||Push a bit, coast a bit.
+59|2026-02-28|Saturday|capsules|ice|3|flip|4||Aim up and to the right, sometimes.
+60|2026-03-01|Sunday|spiral|sky|2|-|1||Growing means turning a corner, again.
+61|2026-03-02|Monday|tower|meadow|3|flip|3||One more block is always tempting.
+62|2026-03-03|Tuesday|umbrella|cobalt|0|-|1||Stay under it or sing in it.
+63|2026-03-04|Wednesday|skyline|peach|3|-|5||Not all those lights are working late.
+64|2026-03-05|Thursday|lamps|forest|1|-|0||Glow, but save some for the evening.
+65|2026-03-06|Friday|eclipse|lilac|3|flip|3||Two views make one better picture.
+66|2026-03-07|Saturday|ring|butter|2|-|0||Big circle, small worries.
+67|2026-03-08|Sunday|mobile|cobalt|3|flip|1||Drift, but on purpose.
+68|2026-03-09|Monday|dominoes|meadow|1|flip|4||Little nudge, big applause.
+69|2026-03-10|Tuesday|record|forest|3|flip|2||Round and round, and never the same.
+70|2026-03-11|Wednesday|waves|paper|0|-|5||Come back in waves.
+71|2026-03-12|Thursday|fan|sky|2|flip|2||Same shape, new angle.
+72|2026-03-13|Friday|ladder|petrol|3|flip|0|Friday the 13th|The cat says it will be fine.
+73|2026-03-14|Saturday|pi|ultraviolet|0|-|2|Pi Day, 3.14|Irrational, endless and still well rounded.
+74|2026-03-15|Sunday|sunrise|peach|1|flip|3||Every morning is a soft launch.
+75|2026-03-16|Monday|planet|meadow|3|flip|0||Space is mostly room to think.
+76|2026-03-17|Tuesday|arches|forest|0|flip|3||Small opening. Large view.
+77|2026-03-18|Wednesday|boat|mint|2|-|5||Small boat, wide water, good mood.
+78|2026-03-19|Thursday|window|lilac|3|-|1||Follow the bright patch across the floor.
+79|2026-03-20|Friday|balance|cobalt|2|flip|0|First day of spring|Day and night, finally agreeing on something.
+80|2026-03-21|Saturday|flower|sky|3|-|0||Roots are doing overtime.
+81|2026-03-22|Sunday|tiles|forest|0|flip|5||It looked random until you stepped back.
+82|2026-03-23|Monday|plane|butter|1|-|3||Fold it. Throw it. See what happens.
+83|2026-03-24|Tuesday|clock|mint|2|-|3||Do it now, or do it happily later.
+84|2026-03-25|Wednesday|mountains|cobalt|3|-|0||The view charges by the step.
+85|2026-03-26|Thursday|spiral|paper|0|flip|2||It gets bigger if you keep going.
+86|2026-03-27|Friday|tower|forest|1|-|4||It leans, therefore it lives.
+87|2026-03-28|Saturday|ring|peach|3|-|1||The end looks a lot like a start.
+88|2026-03-29|Sunday|stairs|sky|1|flip|4||Take the stairs. The view improves.
+89|2026-03-30|Monday|dots|lilac|0|-|1||Stand out gently.
+90|2026-03-31|Tuesday|rainbow|cobalt|2|flip|5||Loud colors, quiet confidence.
+91|2026-04-01|Wednesday|odd|butter|1|-|5|April Fools' Day|Nothing unusual about this wallpaper.
+92|2026-04-02|Thursday|hill|vermilion|3|-|2||You are exactly this far, and that is far.
+93|2026-04-03|Friday|eclipse|paper|1|-|1||The best part is where you overlap.
+94|2026-04-04|Saturday|mobile|ultraviolet|0|-|3||Everything hangs together, somehow.
+95|2026-04-05|Sunday|egg|mint|1|-|2|Easter Sunday|Look behind the sofa. Then behind the other sofa.
+96|2026-04-06|Monday|phases|sky|0|-|2||It is only a phase. Enjoy it.
+97|2026-04-07|Tuesday|record|vermilion|1|flip|3||Put the needle down and begin.
+98|2026-04-08|Wednesday|radio|butter|0|-|0||Fewer buttons. Better days.
+99|2026-04-09|Thursday|sunrise|ultraviolet|3|-|5||Begin low. Aim wide.
+100|2026-04-10|Friday|strings|blush|0|flip|1||Pull one thread and see.
+101|2026-04-11|Saturday|boat|sky|2|-|5||Drifting counts if you enjoy the view.
+102|2026-04-12|Sunday|rocket|night|0|-|3|First human in space, 1961|Someone once went to work and left the planet.
+103|2026-04-13|Monday|dominoes|lilac|2|flip|2||Start something that finishes itself.
+104|2026-04-14|Tuesday|window|vermilion|0|-|4||Open the curtains. Open the day.
+105|2026-04-15|Wednesday|kite|meadow|1|flip|0||A tangled line is still a line.
+106|2026-04-16|Thursday|arches|paper|2|-|1||Curiosity is a very good key.
+107|2026-04-17|Friday|fan|ultraviolet|1|flip|1||Range is a beautiful thing.
+108|2026-04-18|Saturday|plane|sky|0|-|1||Soft landings are a skill.
+109|2026-04-19|Sunday|clock|vermilion|1|-|4||The clock is round so you can go again.
+110|2026-04-20|Monday|fish|blush|0|flip|0||Blow bubbles in serious places.
+111|2026-04-21|Tuesday|tiles|paper|1|-|1||A pattern is a habit you can see.
+112|2026-04-22|Wednesday|coffee|mint|3|-|2||Refill as needed.
+113|2026-04-23|Thursday|balloon|lilac|1|-|3||Rise above it. Bring a sweater.
+114|2026-04-24|Friday|bars|ultraviolet|0|flip|1||Peak later. It is more elegant.
+115|2026-04-25|Saturday|planet|blush|2|-|5||Small dot. Big opinions.
+116|2026-04-26|Sunday|lamps|vermilion|3|-|0||You do not need the whole room lit to begin.
+117|2026-04-27|Monday|crown|vermilion-orange|1|flip|1|King's Day|Wear orange. Sell your old toys. Wave.
+118|2026-04-28|Tuesday|bicycle|paper|0|-|2||Pedal first, philosophize later.
+119|2026-04-29|Wednesday|balance|ultraviolet|2|flip|3||Rest counts as weight too.
+120|2026-04-30|Thursday|cradle|blush|3|-|5||What you start will knock on other doors.
+121|2026-05-01|Friday|skyline|cobalt|2|-|3||Say hi to a neighbor today.
+122|2026-05-02|Saturday|umbrella|sky|3|flip|2||Share your umbrella. Make a friend.
+123|2026-05-03|Sunday|waves|forest|2|-|3||Low tide is not a failure.
+124|2026-05-04|Monday|candle|graphite|0|-|4|Remembrance Day|20:00. Two minutes of silence.
+125|2026-05-05|Tuesday|birds|sky|1|flip|4|Liberation Day|Free is a verb too.
+126|2026-05-06|Wednesday|capsules|cobalt|0|flip|0||Take one good idea, twice daily.
+127|2026-05-07|Thursday|ring|blush|2|flip|5||Stay in the loop. Skip the meeting.
+128|2026-05-08|Friday|stairs|ultraviolet|1|flip|5||Each step used to be the top.
+129|2026-05-09|Saturday|record|peach|0|-|5||Thirty-three turns a minute is fast enough.
+130|2026-05-10|Sunday|flower|blush|3|flip|4|Mother's Day|Call her. She already knows why.
+131|2026-05-11|Monday|tower|sky|0|-|0||Put the heavy things at the bottom.
+132|2026-05-12|Tuesday|arches|cobalt|3|-|5||Look further in.
+133|2026-05-13|Wednesday|hill|mint|0|-|5||Slow rolling is still rolling.
+134|2026-05-14|Thursday|eclipse|forest|3|-|1||Borrow someone's point of view.
+135|2026-05-15|Friday|fish|meadow|0|flip|2||Deep thoughts, shallow water.
+136|2026-05-16|Saturday|kite|ultraviolet|2|-|1||The string is what makes it fly.
+137|2026-05-17|Sunday|spiral|butter|1|-|1||Go outward from what you know.
+138|2026-05-18|Monday|tiles|paper|0|flip|4|Walter Gropius, born 1883|Circle, square, triangle. Thank you, Walter.
+139|2026-05-19|Tuesday|mobile|forest|3|-|4||Move one thing and all of it moves.
+140|2026-05-20|Wednesday|radio|stone|1|-|3|Dieter Rams, born 1932|Take one thing away today. Then admire what is left.
+141|2026-05-21|Thursday|fan|cobalt|0|flip|2||Turn slightly. Try again.
+142|2026-05-22|Friday|strings|sky|1|flip|4||Draw the line, then another one.
+143|2026-05-23|Saturday|mountains|ultraviolet|0|-|2||Big things look blue from far away.
+144|2026-05-24|Sunday|balloon|forest|2|-|1||Wave at the tiny cars.
+145|2026-05-25|Monday|skyline|meadow|0|-|1||Take the scenic route home.
+146|2026-05-26|Tuesday|dots|cobalt|1|-|3||Big picture, small dots.
+147|2026-05-27|Wednesday|balance|blush|2|-|2||Nobody claps for balance. Enjoy it anyway.
+148|2026-05-28|Thursday|phases|ultraviolet|0|-|0||Be new once a month.
+149|2026-05-29|Friday|cradle|sky|2|-|5||Energy never gets lost. Only keys do.
+150|2026-05-30|Saturday|waves|meadow|0|-|0||Float for a minute.
+151|2026-05-31|Sunday|flower|forest|2|flip|5||Grow at the speed of flowers.
+152|2026-06-01|Monday|sunrise|butter|0|flip|5||Rise first. Shine when ready.
+153|2026-06-02|Tuesday|coffee|vermilion|1|-|4||Good ideas arrive by steam.
+154|2026-06-03|Wednesday|lamps|mint|3|-|2||Good light makes good decisions.
+155|2026-06-04|Thursday|window|peach|0|-|4||Let some light in.
+156|2026-06-05|Friday|dominoes|dusk|2|-|4||Set it up well, then enjoy the noise.
+157|2026-06-06|Saturday|clock|petrol|1|-|3||Slow is also a tempo.
+158|2026-06-07|Sunday|planet|butter|3|flip|4||You are travelling very fast right now. Well done.
+159|2026-06-08|Monday|umbrella|vermilion|0|-|1||It is dry in here.
+160|2026-06-09|Tuesday|rainbow|ultraviolet|3|flip|1||Build it one band at a time.
+161|2026-06-10|Wednesday|radio|mint|0|-|2||Useful can be beautiful too.
+162|2026-06-11|Thursday|bars|cobalt|3|flip|4||Up and down is how music looks.
+163|2026-06-12|Friday|tiles|sky|0|-|4||Turn one piece and the whole room changes.
+164|2026-06-13|Saturday|boat|dusk|1|flip|1||Every map starts with a wet foot.
+165|2026-06-14|Sunday|plane|petrol|2|-|2||Fly first. Tidy up later.
+166|2026-06-15|Monday|capsules|mint|3|flip|4||A little slant makes it interesting.
+167|2026-06-16|Tuesday|ring|vermilion|1|-|2||What goes around deserves a wave.
+168|2026-06-17|Wednesday|dots|sky|0|-|1||Every crowd is made of ones.
+169|2026-06-18|Thursday|mobile|peach|2|flip|5||Find the point where it all balances.
+170|2026-06-19|Friday|kite|butter|1|-|2||Let out a bit more rope.
+171|2026-06-20|Saturday|balance|mint|0|flip|3||Work on one end, lunch on the other.
+172|2026-06-21|Sunday|bicycle|petrol|1|-|5|Father's Day|He ran behind the bike and let go at the right moment.
+173|2026-06-22|Monday|flower|dusk|2|flip|0||Nobody tells a tulip to hurry.
+174|2026-06-23|Tuesday|fan|vermilion|3|-|2||Options look good on you.
+175|2026-06-24|Wednesday|stairs|butter|2|flip|1||Hop, pause, repeat.
+176|2026-06-25|Thursday|phases|peach|0|-|2||Coming and going is part of the job.
+177|2026-06-26|Friday|lamps|petrol|3|-|0||Somebody left the hope on.
+178|2026-06-27|Saturday|sunrise|mint|0|flip|2||Start warm.
+179|2026-06-28|Sunday|skyline|ultraviolet|1|-|4||Big cities are built from small rooms.
+180|2026-06-29|Monday|record|butter|0|flip|1||Life sounds better in full albums.
+181|2026-06-30|Tuesday|planet|cobalt|1|-|1||Keep a little distance and look again.
+182|2026-07-01|Wednesday|spiral|peach|0|flip|0||Start tiny. Keep turning.
+183|2026-07-02|Thursday|half|cobalt|2|-|4|Middle of the year|Exactly halfway. 182 days behind you, 182 to go.
+184|2026-07-03|Friday|mountains|dusk|1|flip|2||Take the long way. Bring cheese.
+185|2026-07-04|Saturday|radio|petrol|3|-|1||Quiet design speaks clearly.
+186|2026-07-05|Sunday|boat|meadow|2|flip|5||Calm is a kind of speed.
+187|2026-07-06|Monday|eclipse|ultraviolet|3|-|3||Together makes a new shape.
+188|2026-07-07|Tuesday|balloon|peach|2|flip|4||Lighter is a direction.
+189|2026-07-08|Wednesday|tower|vermilion|1|flip|5||Height is just patience, piled up.
+190|2026-07-09|Thursday|window|dusk|3|-|1||Make space and light will find it.
+191|2026-07-10|Friday|tiles|cobalt|0|-|2||The rule was there to be turned ninety degrees.
+192|2026-07-11|Saturday|bars|sky|3|flip|5||Some days are short bars. It is still a chart.
+193|2026-07-12|Sunday|bicycle|ultraviolet|2|flip|5||Coast when you can.
+194|2026-07-13|Monday|flower|peach|0|-|4||Bloom first, explain later.
+195|2026-07-14|Tuesday|coffee|petrol|2|-|3||Sip slowly. The world can hold.
+196|2026-07-15|Wednesday|umbrella|meadow|3|flip|3||No bad weather, only sad socks.
+197|2026-07-16|Thursday|strings|vermilion|1|-|3||Straight lines can still make a curve.
+198|2026-07-17|Friday|clock|sky|0|-|2||Nobody ever regretted a nap at three.
+199|2026-07-18|Saturday|cradle|cobalt|3|flip|2||Kindness has excellent momentum.
+200|2026-07-19|Sunday|dominoes|ultraviolet|0|flip|2||The first one is the only hard one.
+201|2026-07-20|Monday|moonlanding|night|3|flip|1|Moon landing, 1969|Pack a flag, just in case.
+202|2026-07-21|Tuesday|rainbow|dusk|2|-|5||Good things repeat with small changes.
+203|2026-07-22|Wednesday|plane|vermilion|0|-|5||Every good idea needs a crease or two.
+204|2026-07-23|Thursday|arches|peach|2|-|3||Go through. It gets lighter.
+205|2026-07-24|Friday|waves|butter|3|-|2||Make waves. Small ones are fine.
+206|2026-07-25|Saturday|capsules|petrol|0|flip|2||Side effects may include smiling.
+207|2026-07-26|Sunday|fish|dusk|1|-|4||Memory of a goldfish, heart of a whale.
+208|2026-07-27|Monday|hill|ultraviolet|3|-|2||Every day moves the ball.
+209|2026-07-28|Tuesday|kite|peach|2|flip|3||Hold on loosely.
+210|2026-07-29|Wednesday|ring|meadow|0|-|1||Go around again, better this time.
+211|2026-07-30|Thursday|balloon|vermilion|3|flip|3||No rush up here.
+212|2026-07-31|Friday|tower|petrol|0|flip|4||Build it. Admire it. Do not sneeze.
+213|2026-08-01|Saturday|sunrise|terracotta|3|flip|2||The sun shows up without checking its inbox.
+214|2026-08-02|Sunday|bicycle|butter|0|-|5||Headwind is free training.
+215|2026-08-03|Monday|planet|olive|2|flip|1||Find your orbit. Wave at the others.
+216|2026-08-04|Tuesday|fan|peach|1|-|3||A closed fan cools nobody.
+217|2026-08-05|Wednesday|window|petrol|0|-|3||Warm on this side.
+218|2026-08-06|Thursday|coffee|dusk|3|-|5||One cup of courage, no sugar.
+219|2026-08-07|Friday|eclipse|vermilion|1|flip|5||Shadows only prove there is light.
+220|2026-08-08|Saturday|dots|terracotta|2|-|3||Get closer. No, closer.
+221|2026-08-09|Sunday|mountains|peach|1|flip|5||Stop halfway and call it a viewpoint.
+222|2026-08-10|Monday|umbrella|olive|0|-|1||Every cloud has other plans tomorrow.
+223|2026-08-11|Tuesday|strings|dusk|2|-|5||Look long enough and it starts to move.
+224|2026-08-12|Wednesday|flower|vermilion|0|flip|4||Some ideas only open in warm rooms.
+225|2026-08-13|Thursday|boat|butter|2|-|0||Pack light. Pack snacks.
+226|2026-08-14|Friday|dominoes|petrol|3|flip|1||Tip the first one gently.
+227|2026-08-15|Saturday|clock|peach|0|-|4||Be early for something fun.
+228|2026-08-16|Sunday|rainbow|olive|3|flip|5||Rain did the hard part.
+229|2026-08-17|Monday|plane|terracotta|2|flip|2||Not lost. Doing a loop.
+230|2026-08-18|Tuesday|balance|vermilion|0|flip|5||Steady is made of tiny wobbles.
+231|2026-08-19|Wednesday|fish|sky|2|-|5||Just keep your gills on.
+232|2026-08-20|Thursday|waves|dusk|0|-|3||Go with it, but steer.
+233|2026-08-21|Friday|stairs|cobalt|1|flip|0||One step. Then look how high you are.
+234|2026-08-22|Saturday|hill|butter|2|-|5||The hill does not know your deadline.
+235|2026-08-23|Sunday|radio|olive|1|-|5||Turn one knob at a time.
+236|2026-08-24|Monday|arches|sky|2|flip|2||Every door was once just a wall with an idea.
+237|2026-08-25|Tuesday|spiral|vermilion|1|-|1||Snails were right about this.
+238|2026-08-26|Wednesday|bicycle|peach|0|flip|2||Ring the bell. It is good for you.
+239|2026-08-27|Thursday|lamps|cobalt|1|-|4||Leave a light on for your ideas.
+240|2026-08-28|Friday|record|terracotta|2|-|3||Turn it over. There is more.
+241|2026-08-29|Saturday|phases|olive|0|-|5||Even the moon takes days off.
+242|2026-08-30|Sunday|capsules|sky|3|flip|4||Lean into it.
+243|2026-08-31|Monday|mobile|vermilion|1|flip|4||Light things need good knots.
+244|2026-09-01|Tuesday|tiles|stone|0|-|1||One tile a day still makes a floor.
+245|2026-09-02|Wednesday|skyline|burgundy|1|-|2||The city hums. Hum back.
+246|2026-09-03|Thursday|cradle|terracotta|0|flip|3||Let go at the right moment.
+247|2026-09-04|Friday|bars|forest|2|flip|1||Measure less. Notice more.
+248|2026-09-05|Saturday|planet|paper|0|-|1||Everything important goes around again.
+249|2026-09-06|Sunday|boat|olive|3|flip|1||Go where the phone has no signal.
+250|2026-09-07|Monday|coffee|stone|0|flip|2||First, coffee. Then, opinions.
+251|2026-09-08|Tuesday|plane|burgundy|3|-|3||Point it at something far away.
+252|2026-09-09|Wednesday|tower|terracotta|2|flip|4||Wobbly is still standing.
+253|2026-09-10|Thursday|fish|forest|1|-|1||Big fish, small worries.
+254|2026-09-11|Friday|mountains|butter|3|flip|0||From up there, the inbox looks tiny.
+255|2026-09-12|Saturday|balance|petrol|0|-|0||Balance is falling over, corrected in time.
+256|2026-09-13|Sunday|clock|burgundy|3|-|1||Now is a very good time.
+257|2026-09-14|Monday|rainbow|stone|0|flip|5||Some days deserve all the crayons.
+258|2026-09-15|Tuesday|flower|olive|2|flip|0||Stand tall. Lean toward the light.
+259|2026-09-16|Wednesday|sunrise|dusk|1|-|1||The light is already doing its part.
+260|2026-09-17|Thursday|lamps|paper|2|flip|5||Shine on one thing at a time.
+261|2026-09-18|Friday|hill|forest|0|-|4||Uphill builds the legs. Downhill builds the smile.
+262|2026-09-19|Saturday|umbrella|stone|3|-|1||Puddles are free entertainment.
+263|2026-09-20|Sunday|arches|olive|0|flip|3||Leave the door open for someone.
+264|2026-09-21|Monday|kite|terracotta|1|-|4||You need the wind you complain about.
+265|2026-09-22|Tuesday|dominoes|burgundy|2|flip|5||Stand clear. Progress coming through.
+266|2026-09-23|Wednesday|leaves|terracotta|0|flip|1|First day of autumn|Let go beautifully.
+267|2026-09-24|Thursday|spiral|petrol|1|-|5||Same corner, higher floor.
+268|2026-09-25|Friday|window|forest|0|-|1||Today comes with a view.
+269|2026-09-26|Saturday|ring|paper|3|flip|4||Round things rarely hold grudges.
+270|2026-09-27|Sunday|radio|burgundy|2|-|0||Find your frequency.
+271|2026-09-28|Monday|stairs|terracotta|3|flip|5||Next level, no elevator.
+272|2026-09-29|Tuesday|bicycle|olive|1|flip|5||Two wheels, zero passwords.
+273|2026-09-30|Wednesday|mobile|butter|2|-|4||Leave room for the breeze.
+274|2026-10-01|Thursday|phases|rust|0|-|2||The dark side is mostly storage.
+275|2026-10-02|Friday|record|burgundy|1|flip|4||A scratch is just a memory with rhythm.
+276|2026-10-03|Saturday|balloon|paper|3|-|3||Drop something heavy today.
+277|2026-10-04|Sunday|cat|peach|2|flip|2|World Animal Day|You work for the cat. The cat is satisfied.
+278|2026-10-05|Monday|bars|vermilion|1|flip|0||Not everything has to go up and to the right.
+279|2026-10-06|Tuesday|tiles|terracotta|0|-|5||Small squares. Big plans.
+280|2026-10-07|Wednesday|eclipse|graphite|1|flip|5||Meet in the middle. Bring cake.
+281|2026-10-08|Thursday|cradle|paper|0|-|5||Be the ball that moves the others.
+282|2026-10-09|Friday|strings|olive|3|flip|5||A curve is many small decisions.
+283|2026-10-10|Saturday|capsules|aubergine|1|-|1||Fresh color, no prescription.
+284|2026-10-11|Sunday|dots|rust|2|flip|5||Zoom out. It makes sense from there.
+285|2026-10-12|Monday|fan|terracotta|0|-|5||Spread out a little.
+286|2026-10-13|Tuesday|skyline|graphite|1|-|5||Home is the window you look for first.
+287|2026-10-14|Wednesday|kite|paper|3|flip|4||Light things go far.
+288|2026-10-15|Thursday|waves|vermilion|2|-|3||Deep down it is always calm.
+289|2026-10-16|Friday|rainbow|burgundy|1|-|1||There is room under here for everyone.
+290|2026-10-17|Saturday|clock|terracotta|2|-|5||There is time for a second cup.
+291|2026-10-18|Sunday|arches|aubergine|1|-|1||Walk in like you designed the place.
+292|2026-10-19|Monday|mountains|paper|2|-|4||Climb something, even if it is only the stairs.
+293|2026-10-20|Tuesday|umbrella|graphite|1|-|1||Let it pour. We have soup.
+294|2026-10-21|Wednesday|coffee|olive|2|-|2||A warm cup is a small meeting with yourself.
+295|2026-10-22|Thursday|mobile|terracotta|0|flip|0||Even stillness has moving parts.
+296|2026-10-23|Friday|tower|burgundy|2|-|0||Top it off with something silly.
+297|2026-10-24|Saturday|sunrise|paper|3|-|0||Early light flatters every plan.
+298|2026-10-25|Sunday|ring|graphite|0|flip|2||Roll with it, literally.
+299|2026-10-26|Monday|bars|aubergine|1|-|0||Average days hold up the good ones.
+300|2026-10-27|Tuesday|fish|terracotta|0|-|4||Go against the current. Say hello to everyone.
+301|2026-10-28|Wednesday|flower|rust|3|-|3||Show your colors early.
+302|2026-10-29|Thursday|radio|paper|0|-|1||If it needs a manual, simplify it.
+303|2026-10-30|Friday|spiral|burgundy|2|flip|5||Nature does the math quietly.
+304|2026-10-31|Saturday|pumpkin|night|0|-|4|Halloween|Open the door. It is probably a neighbor.
+305|2026-11-01|Sunday|balloon|stone|1|flip|3||Warm air and a basket of courage.
+306|2026-11-02|Monday|eclipse|petrol|3|-|4||Find common ground, then dance on it.
+307|2026-11-03|Tuesday|bicycle|aubergine|1|-|3||Shift down. Look around.
+308|2026-11-04|Wednesday|window|burgundy|3|-|0||A little sun on the wall is enough.
+309|2026-11-05|Thursday|record|paper|0|flip|3||Today has a good beat.
+310|2026-11-06|Friday|hill|rust|1|-|5||Momentum loves company.
+311|2026-11-07|Saturday|plane|stone|0|flip|1||Send it.
+312|2026-11-08|Sunday|phases|petrol|1|-|3||Change a little every night.
+313|2026-11-09|Monday|stairs|aubergine|3|flip|5||Skip a step if nobody is watching.
+314|2026-11-10|Tuesday|boat|burgundy|0|-|2||Adjust the sail and skip the drama.
+315|2026-11-11|Wednesday|lantern|aubergine|2|flip|5|Saint Martin's Day|Small lights make the dark worth walking through.
+316|2026-11-12|Thursday|capsules|stone|1|flip|1||Go bold at an angle.
+317|2026-11-13|Friday|ladder|ultraviolet|0|-|3|Friday the 13th|Luck is mostly showing up.
+318|2026-11-14|Saturday|balance|paper|2|flip|4||If it tips, call it a dance.
+319|2026-11-15|Sunday|tiles|olive|0|flip|1||Rearrange something today.
+320|2026-11-16|Monday|lamps|aubergine|3|-|3||Bright idea. Low voltage.
+321|2026-11-17|Tuesday|dominoes|stone|2|-|1||One thing leads to a lovely mess.
+322|2026-11-18|Wednesday|cradle|burgundy|3|-|0||Someone has to swing first.
+323|2026-11-19|Thursday|fan|paper|1|flip|0||Unfold one thing at a time.
+324|2026-11-20|Friday|skyline|night|3|-|4||Somebody up there is dancing in the kitchen.
+325|2026-11-21|Saturday|dots|olive|0|flip|0||One small dot can hold the whole room.
+326|2026-11-22|Sunday|strings|stone|1|flip|4||Connect the unlikely things.
+327|2026-11-23|Monday|waves|rust|0|-|3||Let it roll.
+328|2026-11-24|Tuesday|planet|burgundy|1|flip|1||Be someone's favorite moon.
+329|2026-11-25|Wednesday|flower|graphite|0|-|0||A garden is optimism with dirt on it.
+330|2026-11-26|Thursday|spiral|aubergine|1|-|5||Curl up, then unfold.
+331|2026-11-27|Friday|mobile|stone|0|-|1||A little air between things helps.
+332|2026-11-28|Saturday|plane|paper|1|flip|4||A loop is just the scenic route.
+333|2026-11-29|Sunday|sunrise|petrol|3|flip|4||Another free sunrise. No subscription needed.
+334|2026-11-30|Monday|balloon|rust|2|-|1||Hot air can be useful.
+335|2026-12-01|Tuesday|phases|snow|3|-|0||You do not have to be full to shine.
+336|2026-12-02|Wednesday|radio|cobalt|1|-|5||Tune in to one thing.
+337|2026-12-03|Thursday|coffee|night|2|-|1||Today is served hot.
+338|2026-12-04|Friday|tower|aubergine|1|flip|5||Good foundations are rarely photographed.
+339|2026-12-05|Saturday|letterS|vermilion|0|-|1|Sinterklaas|Eating chocolate letters counts as reading.
+340|2026-12-06|Sunday|tiles|ice|3|-|5||Play is just research with better shoes.
+341|2026-12-07|Monday|arches|burgundy|2|flip|1||There is always another way in.
+342|2026-12-08|Tuesday|kite|snow|3|-|5||Run a few steps. Then trust the air.
+343|2026-12-09|Wednesday|balance|forest|2|flip|2||Weigh it once. Then decide.
+344|2026-12-10|Thursday|clock|graphite|0|-|0||Five minutes is a perfectly good start.
+345|2026-12-11|Friday|capsules|vermilion|1|flip|3||Find a direction and commit.
+346|2026-12-12|Saturday|dots|burgundy|0|-|5||Spot the good one.
+347|2026-12-13|Sunday|strings|cobalt|3|flip|2||Every line is on its way somewhere.
+348|2026-12-14|Monday|window|ice|2|-|2||Stand where the sun lands.
+349|2026-12-15|Tuesday|lamps|night|1|flip|3||Light the table, invite the people.
+350|2026-12-16|Wednesday|fan|snow|2|flip|4||Look at it from nine sides.
+351|2026-12-17|Thursday|cradle|graphite|0|flip|2||Small push. Long echo.
+352|2026-12-18|Friday|fish|burgundy|3|-|2||Swim past it.
+353|2026-12-19|Saturday|ring|ice|0|flip|5||Complete is overrated. Continue.
+354|2026-12-20|Sunday|eclipse|aubergine|3|flip|5||Somewhere between yes and no lives maybe.
+355|2026-12-21|Monday|longnight|night|1|-|5|First day of winter|The longest night. From here on, more light.
+356|2026-12-22|Tuesday|bars|snow|0|flip|4||You are allowed to have a low one.
+357|2026-12-23|Wednesday|rainbow|vermilion|3|-|1||Pick a stripe and follow it.
+358|2026-12-24|Thursday|star|night|2|-|5|Christmas Eve|Somewhere, someone is still wrapping.
+359|2026-12-25|Friday|tree|snow|3|flip|0|Christmas Day|Stay in your pajamas. It is a tradition now.
+360|2026-12-26|Saturday|gift|forest|1|-|3|Second Christmas Day|Leftovers are also a gift.
+361|2026-12-27|Sunday|waves|ice|2|-|1||The sea has never once been late.
+362|2026-12-28|Monday|bicycle|burgundy|1|flip|0||Balance comes from moving.
+363|2026-12-29|Tuesday|hill|petrol|0|-|2||Nearly there. It is all downhill from here.
+364|2026-12-30|Wednesday|record|vermilion|1|flip|5||Last song of the album. Turn it up.
+365|2026-12-31|Thursday|midnight|cobalt|2|-|5|New Year's Eve|Two minutes to go. Find your glass.
