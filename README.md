@@ -1,5 +1,7 @@
 # DayCal for Omarchy
 
+> **DayCal for Omarchy has moved** to its own project: **[omarchy-daycal](https://github.com/doelemanrobert-wq/omarchy-daycal)**. Install it from there. This branch is the first version and is no longer updated.
+
 **A new calendar wallpaper every day.** DayCal is a plugin for the [Omarchy](https://omarchy.org) bar. Each day has its own wallpaper with the date, a quote and a paper cut-out scene, somewhere between Swiss posters and Bauhaus.
 
 ![Eight of the wallpapers](linux/docs/preview-light.jpg)
@@ -22,39 +24,11 @@ Click the DayCal icon in the bar to turn the daily change on or off, choose ligh
 
 ## Install
 
-1. Install the font (Nimbus Sans) and what is needed to build DayCal:
+Follow the steps in [omarchy-daycal](https://github.com/doelemanrobert-wq/omarchy-daycal#install). If you installed DayCal from this branch, uninstall it first, as described below.
 
-   ```bash
-   omarchy pkg add gsfonts gcc pkgconf cairo freetype2 harfbuzz libjpeg-turbo jq
-   ```
+## Uninstall this first version
 
-2. Download DayCal:
-
-   ```bash
-   git clone --branch linux-omarchy https://github.com/doelemanrobert-wq/daycal.git
-   ```
-
-3. Build and install it:
-
-   ```bash
-   ./daycal/linux/install.sh
-   ```
-
-Today's wallpaper appears and the DayCal icon is added to the right side of your bar. Keep the `daycal` folder: you need it to update or uninstall.
-
-**What the installer changes:** it adds the plugin, a daily timer and a small script that runs when you change themes. All of it is in your home folder. It keeps a copy of your bar settings from before the first install.
-
-DayCal is new on Omarchy and has only been tested on Omarchy 4.6.3. If something goes wrong, please [open an issue](https://github.com/doelemanrobert-wq/daycal/issues) with your Omarchy version and screen resolution.
-
-## Update
-
-```bash
-git -C daycal pull && ./daycal/linux/install.sh
-```
-
-## Uninstall
-
-This puts your own wallpaper back and removes DayCal. The packages from step 1 stay.
+This puts your own wallpaper back and removes DayCal. The packages you installed for it stay.
 
 ```bash
 ./daycal/linux/uninstall.sh
