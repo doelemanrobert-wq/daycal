@@ -16,7 +16,7 @@ cat > "$A/Contents/Info.plist" <<P
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>local.daisy.daycal</string><key>CFBundleName</key><string>DayCal</string>
 <key>CFBundleExecutable</key><string>DayCal</string><key>CFBundleIconFile</key><string>AppIcon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>3.0</string><key>CFBundleVersion</key><string>8</string><key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
+<key>CFBundleShortVersionString</key><string>3.1</string><key>CFBundleVersion</key><string>9</string><key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 </dict></plist>
 P
 codesign --force --sign - "$A"; codesign --verify --deep "$A" && echo "built and signed"

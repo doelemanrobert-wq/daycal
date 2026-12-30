@@ -1,7 +1,7 @@
 // The three designs that were approved first, now drawn by the engine for any screen shape.
 import AppKit
 enum Approved {
-  static let L: F = 110, R: F = W-110, colW = (W-220)/6
+  static let L: F = 110; static var R: F { W-110 }; static var colW: F { (W-220)/6 }
   static func k(_ a: Int, _ b: Int) -> Int { dark ? b : a }
   static func text(_ c: CGContext, _ t: String, _ x: F, _ base: F, _ size: F, _ color: CGColor, kern: F = 0) {
     let l = CTLineCreateWithAttributedString(NSAttributedString(string: t, attributes: [.font: NSFont(name: face, size: size)!, .foregroundColor: NSColor(cgColor: color)!, .kern: kern]))
@@ -32,8 +32,8 @@ enum Approved {
       c.saveGState(); c.setBlendMode(.softLight); put(c, glow); c.restoreGState(); put(c, print) } }
 
   static func balance() -> CGImage {
-    let ink = col(k(0x1B1A1C, 0xEFE7D8)), sh = dark ? col(0, 0.6) : col(0x6B4A2C, 0.42), piv: F = 1735, beam: F = 676+E*0.72, r: F = 196, arm: F = 500
-    let dusk = blur(layer { c in c.setFillColor(col(0xA9683F, 0.40)); for (x, w) in [(1810.0, 150.0), (2040.0, 900.0)] as [(F, F)] { let k: F = -0.62
+    let ink = col(k(0x1B1A1C, 0xEFE7D8)), sh = dark ? col(0, 0.6) : col(0x6B4A2C, 0.42), piv: F = 1735+X/2, beam: F = 676+E*0.72, r: F = 196, arm: F = 500
+    let dusk = blur(layer { c in c.setFillColor(col(0xA9683F, 0.40)); for (x, w) in [(1810+X/2, 150), (2040+X/2, 900+X)] as [(F, F)] { let k: F = -0.62
       c.addPath(poly([(x+(-80-beam)*k, -80), (x+w+(-80-beam)*k, -80), (x+w+(H+80-beam)*k, H+80), (x+(H+80-beam)*k, H+80)])) }; c.fillPath() }, 30)
     return layer { c in lin(c, P(0, 0), P(W, H), [(0, col(k(0xF6EBD6, 0x0E0B08))), (1, col(k(0xEFD9B8, 0x2A2119)))])
       for i in 0..<7 { c.setStrokeColor(dark ? col(0xEFE7D8, 0.24) : col(0x1B1A1C, 0.20)); c.setLineWidth(1.5); c.addArc(center: P(piv, beam), radius: 254+F(i)*82, startAngle: .pi, endAngle: 2 * .pi, clockwise: false); c.strokePath() }
@@ -52,7 +52,7 @@ enum Approved {
 
   static func stairs() -> CGImage {
     let cream = col(0xFBF1DF), green = col(k(0x0B3328, 0x04160F)), sh = col(0x03140F, 0.55), size: F = 212, kn: F = -6, t = E*0.6, br: F = 62
-    let steps: [(F, F)] = [(0, 880+t), (600, 712+t), (1800, 544+t)], marks: [(String, F)] = [("13", L-8), ("September", 640), ("2027", 1846)], hits = [P(500, 880+t), P(1729, 712+t), P(2412, 544+t)]
+    let steps: [(F, F)] = [(0, 880+t), (600+X/4, 712+t), (1800+X/2, 544+t)], marks: [(String, F)] = [("13", L-8), ("September", 640+X/4), ("2027", 1846+X/2)], hits = [P(500+X/4, 880+t), P(1729+X/2, 712+t), P(2412+X/2, 544+t)]
     return layer { c in lin(c, P(0, H), P(W, 0), [(0, col(k(0x0C3A2D, 0x03110C))), (0.55, col(k(0x14624A, 0x08251B))), (1, col(k(0x2A9470, 0x0F382B)))])
       put(c, blur(layer { m in spreadLight(m); m.setFillColor(col(0xD9FFD0, dark ? 0.07 : 0.20)); m.addPath(poly([(-100, -60), (420, -60), (2100, 1140), (1100, 1140)])); m.addPath(poly([(560, -60), (760, -60), (2620, 1140), (2320, 1140)])); m.fillPath() }, 30))
       c.setStrokeColor(col(0xFBF1DF, 0.75)); c.setLineWidth(2.5)
@@ -65,5 +65,5 @@ enum Approved {
       put(c, blur(layer { m in for (i, q) in marks.enumerated() { text(m, q.0, q.1+9, steps[i].1+7, size, col(0x03140F, 0.32), kern: kn) }; m.setBlendMode(.clear); for (x, y) in steps { m.fill(CGRect(x: x, y: y, width: W, height: H)) } }, 11))
       for (i, q) in marks.enumerated() { text(c, q.0, q.1, steps[i].1, size, cream, kern: kn) }
       captions(c, [(0, ["Monday"]), (1, ["Day 256", "of 365"]), (2, ["109", "to go"])], cream)
-      if showQuote { text(c, "It\u{2019}s Monday.", 1846, 640+t, 46, green, kern: -1); text(c, "Bounce anyway.", 1846, 696+t, 46, green, kern: -1) } } }
+      if showQuote { text(c, "It\u{2019}s Monday.", 1846+X/2, 640+t, 46, green, kern: -1); text(c, "Bounce anyway.", 1846+X/2, 696+t, 46, green, kern: -1) } } }
 }

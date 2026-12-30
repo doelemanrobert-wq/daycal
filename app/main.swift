@@ -173,8 +173,8 @@ if let i = CommandLine.arguments.firstIndex(of: "--selftest") { let out = URL(fi
   var bad = 0, n = 0, d = cal.date(from: DateComponents(year: 2026, month: 1, day: 1))!
   while cal.component(.year, from: d) < 2041 { n += 1; if !Painter.exists(d) || Painter.day(Painter.key(d)) == nil || Painter.key(nextMidnight(after: d).addingTimeInterval(-1)) != Painter.key(d) { bad += 1 }; d = nextMidnight(after: d) }
   print("days 2026-2040: \(n), missing: \(bad)")
-  for (name, z) in [("ultrawide", CGSize(width: 3840, height: 1620)), ("16x9", CGSize(width: 1920, height: 1080)), ("16x10", CGSize(width: 1440, height: 900)), ("macbook14", CGSize(width: 1512, height: 982)), ("macbook16", CGSize(width: 1728, height: 1117))] {
-    let s = Painter.shape(z), t = Date(); dark = name == "macbook14"; S = F(s.w)/W; H = F(s.h)/S; let ok = save(grain(art(Painter.day("2027-06-21")!), 172), out.appendingPathComponent("\(name).heic"))
+  for (name, z) in [("ultrawide", CGSize(width: 3840, height: 1620)), ("32x9", CGSize(width: 5120, height: 1440)), ("16x9", CGSize(width: 1920, height: 1080)), ("16x10", CGSize(width: 1440, height: 900)), ("macbook14", CGSize(width: 1512, height: 982)), ("macbook16", CGSize(width: 1728, height: 1117))] {
+    let s = Painter.shape(z), t = Date(); dark = name == "macbook14"; canvas(F(s.w), F(s.w)/F(s.h)); let ok = save(grain(art(Painter.day("2027-06-21")!), 172), out.appendingPathComponent("\(name).heic"))
     print("\(name): \(s.w) x \(s.h), saved: \(ok), \(String(format: "%.2f", Date().timeIntervalSince(t))) s") }
   exit(bad == 0 && n == 5479 ? 0 : 1) }
 // --takeover-test <empty folder>: takes over from an older version in a test folder

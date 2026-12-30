@@ -1,9 +1,9 @@
-// Drawing kit. Design space 2560x1080, y down. S = 2 gives 5120x2160.
+// Drawing kit. Design space 2560x1080, y down. S = 2 gives 5120x2160. See canvas() in fit.swift for other shapes.
 import AppKit
 import CoreImage
 typealias F = CGFloat
 typealias Duo = (Int, Int)
-let W: F = 2560
+var W: F = 2560
 var H: F = 1080
 var S: F = 1
 let cs = CGColorSpace(name: CGColorSpace.sRGB)!

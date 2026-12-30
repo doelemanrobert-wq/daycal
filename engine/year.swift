@@ -72,14 +72,14 @@ func sideText(_ d: Day, _ x: F) { let w: F = 850; captions(x, d); let D = "\(d.d
   case 1: let z = fit(d.mon+" "+d.yr, 150, w); bigAt(D, 400, x, 540+E*0.12); bigAt(d.mon+" "+d.yr, z, x, 540+E*0.12+z*1.12); quote(d.quote, x, bottom: textBottom)
   case 2: let z = fit(d.mon, 200, w); quote(d.quote, x, bottom: 330+capY*2+F(wrap(d.quote, 46, 780).count-1)*28, 46, 780); for (i, t) in [D, d.mon, d.yr].enumerated() { bigAt(t, z, x, textBottom-F(2-i)*z*0.98) }
   default: let z = fit("\(D) \(d.mon)", 210, w); bigAt("\(D) \(d.mon)", z, x, 520+E*0.3); bigAt(d.yr, z, x, 520+E*0.3+z*0.99); quote(d.quote, x, bottom: textBottom) } }
-func bandText(_ d: Day) { let base = bandLine, D = "\(d.d)", L: F = 110, R: F = 2450; captions(L, d); let q = wrap(d.quote, 42, 720); if showQuote { for (i, s) in q.enumerated() { small(s, 42, 1670, 124+capY+F(i)*50) } }
+func bandText(_ d: Day) { let base = bandLine, D = "\(d.d)", L: F = 110, R: F = W-110; captions(L, d); let q = wrap(d.quote, 42, 720); if showQuote { for (i, s) in q.enumerated() { small(s, 42, W-890, 124+capY+F(i)*50) } }
   switch d.layout {
   case 0: bigAt(D, 400, L, base); bigAt(d.mon, 226, d.d > 9 ? 696 : 500, base); bigAt(d.yr, 226, R, base, right: true)
   case 1: bigAt("\(D) \(d.mon) \(d.yr)", fit("\(D) \(d.mon) \(d.yr)", 270, R-L), L, base)
   case 2: bigAt("\(D) \(d.mon)", 226, L, base); bigAt(d.yr, 226, R, base, right: true)
   default: bigAt(D, 400, L, base); bigAt("\(d.mon) \(d.yr)", 226, R, base, right: true) } }
-func stairsDay(_ d: Day) { c.saveGState(); c.translateBy(x: 0, y: E*0.6); let z: F = 212, fw = ink(big(d.mon, z, 0)).width, x1: F = 600, x2 = x1+max(700, fw+250), st: [(F, F)] = [(0, 880), (x1, 712), (x2, 544)], k = g.i(3), kk = pick(k), ball = pick(k+1), r: F = 58
-  let hits = [P(500, 880), P(x2-88, 712), P(min(2440, x2+46+500+110), 544)]
+func stairsDay(_ d: Day) { c.saveGState(); c.translateBy(x: 0, y: E*0.6); let z: F = 212, fw = ink(big(d.mon, z, 0)).width, x1: F = 600+X/4, x2 = x1+max(700+X/4, fw+250), st: [(F, F)] = [(0, 880), (x1, 712), (x2, 544)], k = g.i(3), kk = pick(k), ball = pick(k+1), r: F = 58
+  let hits = [P(x1-100, 880), P(x2-88, 712), P(min(W-120, x2+46+500+110), 544)]
   func hop(_ a: CGPoint, _ b: CGPoint, _ pk: F) { let m = CGMutablePath(); m.move(to: P(a.x, a.y-r)); m.addCurve(to: P(b.x, b.y-r), control1: P(a.x+(b.x-a.x)*0.12, pk), control2: P(a.x+(b.x-a.x)*0.8, pk)); line(m, 2.5, p.ink, 0.65) }
   hop(P(-160, 1000), hits[0], 330); hop(hits[0], hits[1], 200); hop(hits[1], hits[2], 90)
   for i in [2, 1, 0] { let e = i < 2 ? st[i+1].0 : W+80; shp(box(st[i].0-(i == 0 ? 80 : 0), st[i].1, e-st[i].0+(i == 0 ? 80 : 0), H), kk, vertical: true); c.addPath(box(st[i].0-(i == 0 ? 80 : 0), st[i].1, e-st[i].0+(i == 0 ? 80 : 0), H)); c.setFillColor(col(0xFFFFFF, F(i)*0.12)); c.fillPath() }
@@ -87,7 +87,7 @@ func stairsDay(_ d: Day) { c.saveGState(); c.translateBy(x: 0, y: E*0.6); let z:
   for h in hits.dropLast() { line(circ(h.x, h.y-r, r), 2.5, ball.0, 0.9) }; shp(circ(hits[2].x, hits[2].y-r, r), ball, lift: 0.5)
   let mix = kk.0, deep = dark ? p.bg.0 : p.d, h = contrast(deep, mix) > contrast(0xFFFAF0, mix) ? deep : 0xFFFAF0
   let marks = ["\(d.d)", d.mon, d.yr]; for i in 0..<3 { let x = [110, x1+46, x2+46][i]; clipped(box(0, -H, W, st[i].1+H)) { bigAt(marks[i], z, x, st[i].1) }; clipped(box(0, st[i].1, W, H)) { bigAt(marks[i], z, x, st[i].1, h) } }
-  let q = wrap(d.quote, 42, 2450-x2-46); if showQuote { for (i, s) in q.enumerated() { small(s, 42, x2+46, 640+F(i)*52, h) } }; c.restoreGState() }
+  let q = wrap(d.quote, 42, W-110-x2-46); if showQuote { for (i, s) in q.enumerated() { small(s, 42, x2+46, 640+F(i)*52, h) } }; c.restoreGState() }
 
 func art(_ d: Day) -> CGImage { switch d.scene { case "approved-swiss": return Approved.swiss(); case "approved-balance": return Approved.balance(); case "approved-stairs": return Approved.stairs(); default: break }
   p = dark ? night(pname(d.pal)) : pname(d.pal); g = RNG(s: UInt64(d.doy*7919+97+d.seed+(d.seed < 0 ? 1_000_000_007 : 0))); for _ in 0..<8 { _ = g.next() }; doy = d.doy; yearDays = d.total; level = d.label == "First day of spring"; mirror = 1
@@ -95,9 +95,9 @@ func art(_ d: Day) -> CGImage { switch d.scene { case "approved-swiss": return A
     if d.scene == "stairs" { stairsDay(d); return }
     let band = bands.contains(d.scene); c.saveGState()
     if d.flip && !band { c.translateBy(x: W, y: 0); c.scaleBy(x: -1, y: 1); mirror = -1 }
-    if d.scene == "window" { for i in 0...6 { line(pl([(110+390*F(i), 0), (110+390*F(i), H)]), 1.2, p.ink, 0.13) }; line(pl([(0, bandLine), (W, bandLine)]), 1.2, p.ink, 0.13) }
+    if d.scene == "window" { for i in 0...6 { let x = 110+(W-220)/6*F(i); line(pl([(x, 0), (x, H)]), 1.2, p.ink, 0.13) }; line(pl([(0, bandLine), (W, bandLine)]), 1.2, p.ink, 0.13) }
     place(d.scene); scenes[d.scene]!(); c.restoreGState(); mirror = 1; if !ownLight.contains(d.scene) { light(d.scene == "window" ? 0 : d.light) }
-    if band { bandText(d) } else { sideText(d, d.flip ? 1592 : 110) } } }
+    if band { bandText(d) } else { sideText(d, d.flip ? W-968 : 110) } } }
 
 func grain(_ img: CGImage, _ seed: Int) -> CGImage { let w = img.width, h = img.height, src = img.dataProvider!.data! as Data, row = img.bytesPerRow; var out = Data(count: w*h*4), s = UInt64(seed)&*0x9E3779B97F4A7C15 | 1
   out.withUnsafeMutableBytes { (o: UnsafeMutableRawBufferPointer) in let q = o.bindMemory(to: UInt8.self).baseAddress!

@@ -9,7 +9,7 @@
 
 - Keeps going every year: each year is shuffled differently, and Easter, the seasons, King's Day and leap days land on the right date
 - Draws each wallpaper on your Mac, so there are no image files in the app and it works offline
-- Fits the shape of every connected screen: 5120 pixels wide for ultrawide, 3840 pixels wide for 16:9, 16:10 and MacBook screens
+- Fits the shape of every connected screen: 5120 pixels wide for 21:9 and 32:9 ultrawide, 3840 pixels wide for 16:9, 16:10 and MacBook screens
 - Has a light and a dark version of every day, and follows the Mac's appearance
 - Updates all open Spaces
 - Can hide the day count and the quote

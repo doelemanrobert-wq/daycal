@@ -9,7 +9,7 @@ for (i, l) in try! String(contentsOfFile: a[2], encoding: .utf8).split(separator
   let p = l.split(separator: "|", omittingEmptySubsequences: false).map(String.init), q = p[1].split(separator: "-").map { Int($0)! }, t = cal.date(from: DateComponents(year: q[0], month: q[1], day: q[2]))!, dy = cal.ordinality(of: .day, in: .year, for: t)!
   f.dateFormat = "yyyy-MM-dd"; let iso = f.string(from: t); let s = CGImageSourceCreateWithURL(URL(fileURLWithPath: a[1]+"/"+iso+".heic") as CFURL, nil)!
   let pr = CGImageSourceCopyPropertiesAtIndex(s, 0, nil) as! [CFString: Any]; if pr[kCGImagePropertyPixelWidth] as! Int != sizeW || pr[kCGImagePropertyPixelHeight] as! Int != sizeH { print(iso, "SIZE") }
-  let im = CGImageSourceCreateThumbnailAtIndex(s, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 2560] as CFDictionary)!
+  let im = CGImageSourceCreateThumbnailAtIndex(s, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: sizeW*2 > sizeH*5 ? 3840 : 2560] as CFDictionary)!
   let r = VNRecognizeTextRequest(); r.recognitionLevel = .accurate; r.recognitionLanguages = ["en-US"]; r.minimumTextHeight = 0.012; try! VNImageRequestHandler(cgImage: im).perform([r])
   let got = r.results!.map { $0.topCandidates(1)[0].string }, all = n(got.joined()); var miss: [String] = []
   for fmt in ["EEEE", "MMMM", "yyyy"] { f.dateFormat = fmt; if !all.contains(n(f.string(from: t))) { miss.append(f.string(from: t)) } }
