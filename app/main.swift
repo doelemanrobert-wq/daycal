@@ -86,7 +86,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     case .alertSecondButtonReturn: return .terminateNow
     default: return .terminateCancel } }
 
-  func icon() { let i = NSImage(systemSymbolName: on ? "sun.horizon.fill" : "sun.horizon", accessibilityDescription: on ? "DayCal is on" : "DayCal is off"); i?.isTemplate = true
+  func icon() { let i = Mark.menuBar; i.accessibilityDescription = on ? "DayCal is on" : "DayCal is off"
     item.button?.image = i; item.button?.appearsDisabled = !on; item.button?.toolTip = on ? "DayCal: on" : "DayCal: off" }
 
   func menuNeedsUpdate(_ m: NSMenu) { m.removeAllItems()

@@ -4,9 +4,9 @@ set -e
 cd "${0:A:h}"; A="../DayCal.app"; T=$(mktemp -d)
 mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources" $T/i.iconset
 E=../engine; P=()
-for c in arm64 x86_64; do swiftc -O -target $c-apple-macosx14.0 main.swift Painter.swift Spaces.swift Restore.swift $E/{kit,palettes,dark,fit,scenes,approved,calendar,year}.swift -o $T/$c & P+=($!); done
+for c in arm64 x86_64; do swiftc -O -target $c-apple-macosx14.0 main.swift Mark.swift Painter.swift Spaces.swift Restore.swift $E/{kit,palettes,dark,fit,scenes,approved,calendar,year}.swift -o $T/$c & P+=($!); done
 for p in $P; do wait $p; done; lipo -create $T/arm64 $T/x86_64 -output "$A/Contents/MacOS/DayCal"
-swiftc icon.swift -o $T/icon && $T/icon $T/i.png
+mkdir $T/m; cp icon.swift $T/m/main.swift; swiftc $T/m/main.swift Mark.swift -o $T/icon && $T/icon $T/i.png
 for s in 16 32 128 256 512; do sips -z $s $s $T/i.png --out $T/i.iconset/icon_${s}x${s}.png >/dev/null; sips -z $((s*2)) $((s*2)) $T/i.png --out $T/i.iconset/icon_${s}x${s}@2x.png >/dev/null; done
 iconutil -c icns $T/i.iconset -o "$A/Contents/Resources/AppIcon.icns"
 cp $E/quotes.txt $E/specials.txt "$A/Contents/Resources/"
@@ -16,7 +16,7 @@ cat > "$A/Contents/Info.plist" <<P
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>local.daisy.daycal</string><key>CFBundleName</key><string>DayCal</string>
 <key>CFBundleExecutable</key><string>DayCal</string><key>CFBundleIconFile</key><string>AppIcon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>3.1</string><key>CFBundleVersion</key><string>9</string><key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
+<key>CFBundleShortVersionString</key><string>3.2</string><key>CFBundleVersion</key><string>10</string><key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 </dict></plist>
 P
 codesign --force --sign - "$A"; codesign --verify --deep "$A" && echo "built and signed"
