@@ -1,0 +1,8 @@
+# built app and drawn images: all of these can be made again from the source
+*.app
+/wallpapers/
+/wallpapers-dark/
+/samples/
+/sample*.swift
+/overview-*.jpg
+.DS_Store

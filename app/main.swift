@@ -1,0 +1,175 @@
+// Daily Wallpaper 2027: menu bar app that sets the wallpaper of the day.
+import AppKit
+import ServiceManagement
+
+let cal: Calendar = { var c = Calendar(identifier: .gregorian); c.timeZone = .autoupdatingCurrent; return c }()
+func nextMidnight(after d: Date) -> Date { cal.nextDate(after: d, matching: DateComponents(hour: 0, minute: 0, second: 0), matchingPolicy: .nextTime)! }
+
+/// the clock, and a dry run for the day-change test: nothing is set and no preference is saved
+var now: () -> Date = { Date() }
+var dry: (on: Bool, set: [String])? = nil
+
+final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
+  let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+  var timer: Timer?, watch: NSKeyValueObservation?, preview: Date?, problem: String?
+  /// 0 follows the Mac, 1 always light, 2 always dark
+  var style: Int { get { UserDefaults.standard.integer(forKey: "style") } set { UserDefaults.standard.set(newValue, forKey: "style") } }
+  /// parts of the wallpaper the user can hide
+  func visible(_ key: String) -> Bool { dry != nil || UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+  var look: Look { Look(dark: night, count: visible("showCount"), quote: visible("showQuote")) }
+  @objc func toggleCount() { UserDefaults.standard.set(!visible("showCount"), forKey: "showCount"); appearanceChanged() }
+  @objc func toggleQuote() { UserDefaults.standard.set(!visible("showQuote"), forKey: "showQuote"); appearanceChanged() }
+  var night: Bool { style == 0 ? NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua : style == 2 }
+  var on: Bool { get { dry?.on ?? UserDefaults.standard.bool(forKey: "enabled") } set { if dry != nil { dry!.on = newValue } else { UserDefaults.standard.set(newValue, forKey: "enabled") } } }
+
+  func applicationDidFinishLaunching(_ n: Notification) {
+    UserDefaults.standard.register(defaults: ["enabled": true])
+    let menu = NSMenu(); menu.delegate = self; menu.autoenablesItems = false; item.menu = menu
+    let ws = NSWorkspace.shared.notificationCenter
+    for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification, NSWorkspace.sessionDidBecomeActiveNotification] { ws.addObserver(self, selector: #selector(refresh), name: name, object: nil) }
+    ws.addObserver(self, selector: #selector(spaceChanged), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
+    NotificationCenter.default.addObserver(self, selector: #selector(refresh), name: NSApplication.didChangeScreenParametersNotification, object: nil)
+    NotificationCenter.default.addObserver(self, selector: #selector(newDay), name: .NSCalendarDayChanged, object: nil)
+    NotificationCenter.default.addObserver(self, selector: #selector(newDay), name: .NSSystemClockDidChange, object: nil)
+    watch = NSApp.observe(\.effectiveAppearance) { [weak self] _, _ in DispatchQueue.main.async { self?.appearanceChanged() } }
+    newDay() }
+
+  @objc func appearanceChanged() { if let d = preview { show(d) } else { refresh() } }
+  @objc func newDay() { DispatchQueue.main.async { self.preview = nil; self.refresh() } }
+  var day = ""
+  @objc func refresh() {
+    let k = Painter.key(now()); if k != day { day = k; preview = nil }   // a preview never lasts into the next day, also after sleep
+    if on { show(preview ?? now()) }
+    icon(); timer?.invalidate()
+    let t = Timer(fire: nextMidnight(after: now()).addingTimeInterval(1), interval: 0, repeats: false) { [weak self] _ in self?.newDay() }
+    RunLoop.main.add(t, forMode: .common); timer = t }
+  /// safety net: a Space that was missed, or is new, is corrected when it comes into view
+  @objc func spaceChanged() { if on { show(preview ?? now(), allSpaces: false) } }
+  var wish = 0, shown = ""
+  /// Draws the day for every connected screen (in the background), then sets each screen's own image.
+  func show(_ date: Date, allSpaces: Bool = true) { guard !leaving, Painter.exists(date) else { return }
+    let k = Painter.key(date), l = look, shapes = Set(NSScreen.screens.map { $0.shape }); if shapes.isEmpty { return }
+    let same = "\(k) \(l.name)"; if !allSpaces && same != shown { return }   // a full update is already on its way
+    wish += 1; let mine = wish, all = allSpaces || pendingAll; pendingAll = all
+    Painter.queue.async { var files: [Shape: URL] = [:]; for s in shapes { files[s] = Painter.draw(k, s, l) }
+      DispatchQueue.main.async { guard mine == self.wish, !self.leaving else { return }; self.pendingAll = false
+        guard files.count == shapes.count else { self.problem = "the drawing could not be saved"; return }
+        self.problem = nil; self.shown = same; self.set(files, all, mine) }
+      if allSpaces { for s in shapes { _ = Painter.draw(k, s, l.other) }; Painter.tidy() } } }   // the other mode is then ready when the Mac switches
+  var pendingAll = false
+  func set(_ files: [Shape: URL], _ allSpaces: Bool, _ mine: Int) { if dry != nil { dry!.set.append(files.values.first!.lastPathComponent); return }; let ws = NSWorkspace.shared, screens = NSScreen.screens.filter { files[$0.shape] != nil }
+    if screens.contains(where: { ws.desktopImageURL(for: $0) != files[$0.shape] }) { _ = Spaces.remember() }
+    for s in screens where ws.desktopImageURL(for: s) != files[s.shape] {
+      do { try ws.setDesktopImageURL(files[s.shape]!, for: s, options: [.imageScaling: NSImageScaling.scaleProportionallyUpOrDown.rawValue, .allowClipping: true]) }
+      catch { problem = error.localizedDescription } }
+    guard allSpaces, problem == nil, let main = screens.first?.uuid else { return }
+    var images: [String: URL] = [:]; for s in screens { if let u = s.uuid { images[u] = files[s.shape]! } }
+    Spaces.update(images, main: main) { [weak self] in self?.wish == mine } }
+  var leaving = false
+  @objc func restore() { on = false; preview = nil; wish += 1; refresh()
+    Spaces.restore { ok in if !ok { self.restoreFailed() } } }
+  func restoreFailed() { NSApp.activate(); let a = NSAlert(); a.messageText = "Your previous wallpaper could not be restored"; a.informativeText = "You can choose it again in System Settings > Wallpaper."; a.runModal() }
+  func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    // never hold up a restart, shutdown or log out
+    if NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: AEKeyword(0x7768793F)) != nil { return .terminateNow }
+    if leaving || !Spaces.anythingToRestore() { return .terminateNow }
+    NSApp.activate(); let a = NSAlert(); a.messageText = "Restore your previous wallpaper?"
+    a.informativeText = "Your own wallpaper comes back in every Space. If you keep the current one, it stays but no longer changes each day."
+    a.addButton(withTitle: "Restore and Quit"); a.addButton(withTitle: "Keep and Quit"); a.addButton(withTitle: "Cancel").keyEquivalent = "\u{1b}"
+    switch a.runModal() {
+    case .alertFirstButtonReturn: leaving = true; Spaces.restore { ok in if !ok { self.restoreFailed() }; NSApp.reply(toApplicationShouldTerminate: true) }; return .terminateLater
+    case .alertSecondButtonReturn: return .terminateNow
+    default: return .terminateCancel } }
+
+  func icon() { let i = NSImage(systemSymbolName: on ? "sun.horizon.fill" : "sun.horizon", accessibilityDescription: on ? "Daily Wallpaper is on" : "Daily Wallpaper is off"); i?.isTemplate = true
+    item.button?.image = i; item.button?.appearsDisabled = !on; item.button?.toolTip = on ? "Daily Wallpaper: on" : "Daily Wallpaper: off" }
+
+  func menuNeedsUpdate(_ m: NSMenu) { m.removeAllItems()
+    func add(_ t: String, _ a: Selector?, _ check: Bool? = nil, enabled: Bool = true) { let i = NSMenuItem(title: t, action: a, keyEquivalent: ""); i.target = self; i.isEnabled = enabled && a != nil; if let c = check { i.state = c ? .on : .off }; m.addItem(i) }
+    let f = DateFormatter(); f.locale = Locale(identifier: "en_GB"); f.dateFormat = "EEEE d MMMM yyyy"
+    add(f.string(from: now()), nil)
+    if let p = problem { add("Could not set the wallpaper: \(p)", nil) }
+    else if !Painter.exists(now()) { add("No wallpaper for this date (the set runs to 31 December 2027)", nil) }
+    if !on { add("Daily change is off", nil) }
+    m.addItem(.separator()); add("New wallpaper every day", #selector(toggle), on)
+    let sub = NSMenu(); sub.autoenablesItems = false
+    for (i, t) in ["Follow the Mac", "Always light", "Always dark"].enumerated() { let x = NSMenuItem(title: t, action: #selector(setStyle(_:)), keyEquivalent: ""); x.target = self; x.tag = i; x.state = style == i ? .on : .off; sub.addItem(x) }
+    let look = NSMenuItem(title: "Light or dark", action: nil, keyEquivalent: ""); look.submenu = sub; m.addItem(look)
+    let parts = NSMenu(); parts.autoenablesItems = false
+    for (t, a, key) in [("Day count and days to go", #selector(toggleCount), "showCount"), ("Quote", #selector(toggleQuote), "showQuote")] { let x = NSMenuItem(title: t, action: a, keyEquivalent: ""); x.target = self; x.state = visible(key) ? .on : .off; parts.addItem(x) }
+    let show = NSMenuItem(title: "Show on wallpaper", action: nil, keyEquivalent: ""); show.submenu = parts; m.addItem(show)
+    m.addItem(.separator()); add("Preview a random day", #selector(random)); add(on ? "Show today's wallpaper" : "Show today's wallpaper and change it daily", #selector(today), enabled: Painter.exists(now()))
+    add("Restore my previous wallpaper", #selector(restore), enabled: Spaces.anythingToRestore())
+    m.addItem(.separator()); add("Open at login", #selector(login), SMAppService.mainApp.status == .enabled)
+    let q = NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"); m.addItem(q) }
+  @objc func toggle() { on.toggle(); preview = nil; wish += 1; refresh() }
+  @objc func setStyle(_ i: NSMenuItem) { style = i.tag; appearanceChanged() }
+  @objc func random() { let d = cal.date(byAdding: .day, value: Int.random(in: 0..<365), to: cal.date(from: DateComponents(year: 2027, month: 1, day: 1, hour: 12))!)!; preview = d; show(d) }
+  @objc func today() { preview = nil; on = true; refresh() }   // showing today means: keep it up to date
+  @objc func login() { let s = SMAppService.mainApp
+    do { if s.status == .enabled { try s.unregister() } else { try s.register(); if s.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() } } }
+    catch { NSApp.activate(); let a = NSAlert(); a.messageText = "Could not change Open at login"; a.informativeText = "Move the app to your Applications folder and try again. (\(error.localizedDescription))"; a.runModal() } }
+}
+
+// --paint <yyyy-mm-dd> <width> <height> <look>: the drawing helper
+if CommandLine.arguments.count == 6, CommandLine.arguments[1] == "--paint", let w = Int(CommandLine.arguments[3]), let h = Int(CommandLine.arguments[4]) {
+  exit(Painter.paint(CommandLine.arguments[2], Shape(w: w, h: h), Look(CommandLine.arguments[5])) != nil ? 0 : 1) }
+// --spaces-test <settings copy> <image A> <image B>: tries the all-Spaces change for two displays on a copy, changes nothing
+if let i = CommandLine.arguments.firstIndex(of: "--spaces-test") { let a = CommandLine.arguments
+  let root = Spaces.load(URL(fileURLWithPath: a[i+1]))!, u = URL(fileURLWithPath: a[i+2]), v = URL(fileURLWithPath: a[i+3]), all = root["Spaces"] as! [String: Any], old = all.keys.sorted()
+  func has(_ k: String, _ x: URL) -> Bool { Spaces.parts(all[k]).contains { Spaces.shows($0, x) } }
+  let s1 = old.first { has($0, u) }!, s2 = old.first { has($0, v) && $0 != s1 }!, more = old.filter { $0 != s1 && $0 != s2 && !has($0, u) && !has($0, v) }.prefix(6)
+  var open = [s1: "AAAA", s2: "BBBB", "NEW-SPACE-1": "AAAA", "NEW-SPACE-2": "BBBB"]; for (n, k) in more.enumerated() { open[k] = n % 2 == 0 ? "AAAA" : "BBBB" }
+  let new = Spaces.spread(root, ["AAAA": u, "BBBB": v], main: "AAAA", to: open)!, now = new["Spaces"] as! [String: Any]
+  let ok = open.allSatisfy { id, d in let p = Spaces.parts(now[id]); return !p.isEmpty && p.allSatisfy { Spaces.shows($0, d == "AAAA" ? u : v) } }
+  let rest = old.filter { open[$0] == nil }.allSatisfy { (all[$0] as! NSDictionary).isEqual(to: now[$0] as! [AnyHashable: Any]) }
+  let top = ["AllSpacesAndDisplays", "SystemDefault", "Displays"].allSatisfy { (root[$0] as! NSDictionary).isEqual(to: new[$0] as! [AnyHashable: Any]) }
+  let again = Spaces.spread(new, ["AAAA": u, "BBBB": v], main: "AAAA", to: open) == nil
+  print("open Spaces now: \(Spaces.open()); \(open.count) test Spaces on two displays each show their own image: \(ok); other Spaces untouched: \(rest); display settings untouched: \(top); second run changes nothing: \(again)"); exit(ok && rest && top && again ? 0 : 1) }
+// --restore-test <settings copy> <app image>: puts the app image everywhere in a copy, restores, and compares
+if let i = CommandLine.arguments.firstIndex(of: "--restore-test") { let a = CommandLine.arguments
+  let root = Spaces.load(URL(fileURLWithPath: a[i+1]))!, u = URL(fileURLWithPath: a[i+2])
+  func pics(_ r: Spaces.Dict) -> [String: String] { var o: [String: String] = [:]; _ = Spaces.visit(r) { k, v in o[k] = Spaces.image(v)?.path ?? "-"; return v }; return o }
+  func ours(_ r: Spaces.Dict) -> Int { pics(r).values.filter { Spaces.isOurs(URL(fileURLWithPath: $0)) }.count }
+  let conf = try! PropertyListSerialization.data(fromPropertyList: ["type": "imageFile", "url": ["relative": u.absoluteString]], format: .binary, options: 0)
+  func paint(_ r: Spaces.Dict) -> Spaces.Dict { Spaces.visit(r) { _, v in guard var d = v as? Spaces.Dict, var k = d["Desktop"] as? Spaces.Dict, var c = k["Content"] as? Spaces.Dict else { return v }
+      c["Choices"] = [["Provider": "com.apple.wallpaper.choice.image", "Files": [Any](), "Configuration": conf] as Spaces.Dict]; k["Content"] = c; d["Desktop"] = k; return d } }
+  let before = ours(root), now = Spaces.restored(root, [:]) ?? root
+  print("app wallpapers in your settings now: \(before); after a restore: \(ours(now))")
+  for (k, v) in pics(root) where Spaces.isOurs(URL(fileURLWithPath: v)) { print("  would become: \(URL(fileURLWithPath: pics(now)[k]!).lastPathComponent)") }
+  let saved = Spaces.merged(now, into: [:]), all = paint(now), again = Spaces.merged(all, into: saved), back = Spaces.restored(all, again)!
+  let exact = pics(back) == pics(now), kept = NSDictionary(dictionary: again).isEqual(to: saved)
+  let own = Spaces.merged(all, into: saved); var mixed = all; mixed["SystemDefault"] = now["SystemDefault"]; let leaves = pics(Spaces.restored(mixed, own)!)["SystemDefault"] == pics(now)["SystemDefault"]
+  print("painted: \(ours(all)); every original back exactly: \(exact); app wallpapers never remembered as yours: \(kept); your own newer choice stays: \(leaves); nothing to do afterwards: \(Spaces.restored(back, again) == nil)")
+  exit(ours(now) == 0 && exact && kept && leaves ? 0 : 1) }
+// --draw <yyyy-mm-dd>: draws a day into the cache for a MacBook and an ultrawide screen, twice, to test drawing and reuse
+if let i = CommandLine.arguments.firstIndex(of: "--draw") { let k = CommandLine.arguments[i+1]
+  for z in [CGSize(width: 1512, height: 982), CGSize(width: 3840, height: 1620)] { for dk in [false, true] { for _ in 0..<2 { let t = Date(), u = Painter.draw(k, Painter.shape(z), Look(dark: dk))
+    print(u?.lastPathComponent ?? "FAILED", Spaces.isOurs(u), String(format: "%.2f s", Date().timeIntervalSince(t))) } } }; Painter.tidy(); exit(0) }
+// --day-test: plays a few days with a simulated clock, without touching the desktop or the preferences
+if CommandLine.arguments.contains("--day-test") { dry = (false, []); _ = NSApplication.shared
+  func at(_ m: Int, _ d: Int, _ h: Int, _ min: Int = 0) { let t = cal.date(from: DateComponents(year: m == 12 ? 2026 : 2027, month: m, day: d, hour: h, minute: min))!; now = { t } }
+  func wake(_ n: Notification.Name) { NSWorkspace.shared.notificationCenter.post(name: n, object: nil) }
+  var fails = 0
+  func expect(_ what: String, _ k: String?) { let end = Date().addingTimeInterval(3); while Date() < end && (k == nil || dry!.set.last?.hasPrefix(k!) != true) { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+    RunLoop.main.run(until: Date().addingTimeInterval(0.4)); let got = dry!.set.last, ok = k == nil ? got == nil : got?.hasPrefix(k!) == true; if !ok { fails += 1 }; print(ok ? "ok  " : "FAIL", what, "->", got ?? "nothing set"); dry!.set = [] }
+  let t = App(); at(12, 30, 22); t.applicationDidFinishLaunching(Notification(name: .init("x"))); expect("start with the switch off", nil)
+  t.today(); expect("click Show today's wallpaper (switch now on: \(t.on))", "2026-12-30")
+  at(12, 31, 9, 43); wake(NSWorkspace.didWakeNotification); expect("asleep at midnight, Mac wakes at 09:43", "2026-12-31")
+  t.preview = cal.date(from: DateComponents(year: 2027, month: 6, day: 5, hour: 12)); t.show(t.preview!); expect("preview 5 June", "2027-06-05")
+  at(1, 1, 8); wake(NSWorkspace.screensDidWakeNotification); expect("next day, only the screen wakes", "2027-01-01")
+  at(1, 2, 0); NotificationCenter.default.post(name: .NSCalendarDayChanged, object: nil); expect("awake at midnight", "2027-01-02")
+  t.toggle(); expect("switch turned off", nil); at(1, 3, 9); wake(NSWorkspace.didWakeNotification); expect("next day with the switch off", nil)
+  print("memory in use after drawing: \(memoryMB()) MB"); print(fails == 0 ? "day change works" : "\(fails) failed"); exit(fails == 0 ? 0 : 1) }
+// --selftest <folder>: checks every date and draws some days for several screens into a folder, without touching the desktop
+if let i = CommandLine.arguments.firstIndex(of: "--selftest") { let out = URL(fileURLWithPath: CommandLine.arguments[i+1])
+  var bad = 0, n = 0, d = cal.date(from: DateComponents(year: 2026, month: 12, day: 29))!; let first = d
+  while cal.component(.year, from: d) < 2028 { n += 1; if !Painter.exists(d) || !Painter.exists(nextMidnight(after: d).addingTimeInterval(-1)) { bad += 1 }; d = nextMidnight(after: d) }
+  print("days: \(n), missing: \(bad), outside the range is empty: \(!Painter.exists(first.addingTimeInterval(-1)) && !Painter.exists(d))")
+  for (name, z) in [("ultrawide", CGSize(width: 3840, height: 1620)), ("16x9", CGSize(width: 1920, height: 1080)), ("16x10", CGSize(width: 1440, height: 900)), ("macbook14", CGSize(width: 1512, height: 982)), ("macbook16", CGSize(width: 1728, height: 1117))] {
+    let s = Painter.shape(z), t = Date(); dark = name == "macbook14"; S = F(s.w)/W; H = F(s.h)/S; let ok = save(grain(art(Painter.days["2027-06-21"]!), 172), out.appendingPathComponent("\(name).heic"))
+    print("\(name): \(s.w) x \(s.h), saved: \(ok), \(String(format: "%.2f", Date().timeIntervalSince(t))) s") }
+  exit(bad == 0 && n == 368 ? 0 : 1) }
+let app = NSApplication.shared, delegate = App(); app.delegate = delegate; app.setActivationPolicy(.accessory)
+if CommandLine.arguments.contains("--which") { print("Mac is in \(delegate.night ? "dark" : "light") mode; today: \(Painter.key(Date())), known: \(Painter.exists(Date()))"); for s in NSScreen.screens { print("screen \(s.localizedName), \(s.shape)") }; exit(0) }
+app.run()
