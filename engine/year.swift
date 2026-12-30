@@ -3,40 +3,44 @@ import AppKit
 import CoreImage
 import ImageIO
 import UniformTypeIdentifiers
-struct Day { var yr = "2027"; let m: Int, d: Int, doy: Int, wd: String, mon: String; var scene = "", pal = "", label = "", quote = ""; var layout = 0, flip = false, light = 0
+struct Day { var yr = "2027", total = 365, seed = 0; let m: Int, d: Int, doy: Int, wd: String, mon: String; var scene = "", pal = "", label = "", quote = ""; var layout = 0, flip = false, light = 0
   var key: String { String(format: "%02d-%02d", m, d) } }
 var here = URL(fileURLWithPath: ProcessInfo.processInfo.environment["ENGINE"] ?? ".")
 let orange = Pal(name:"vermilion-orange",bg:(0xFF8A1F,0xF26A0A),ink:0x2A0E04,a:(0xFFE08A,0xFFC23A),b:(0x2E55B8,0x12235F),c:(0xD92F35,0xA81C28),n:cream,d:0x2A0E04,shade:0x8A2E00,light:true)
 func pname(_ s: String) -> Pal { s == orange.name ? orange : pal[s]! }
 
-func plan() -> [Day] {
+/// The whole year. The same year always comes out the same; every other year is shuffled differently.
+func plan(_ year: Int = 2027) -> [Day] { let info = Year(y: year), total = info.total
   var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "UTC")!
-  let start = cal.date(from: DateComponents(year: 2027, month: 1, day: 1))!; let en = DateFormatter(); en.locale = Locale(identifier: "en_US_POSIX"); en.timeZone = cal.timeZone
-  var days: [Day] = (0..<365).map { i in let t = cal.date(byAdding: .day, value: i, to: start)!, k = cal.dateComponents([.month, .day], from: t); en.dateFormat = "EEEE"; let w = en.string(from: t); en.dateFormat = "MMMM"
-    return Day(m: k.month!, d: k.day!, doy: i+1, wd: w, mon: en.string(from: t)) }
+  let start = cal.date(from: DateComponents(year: year, month: 1, day: 1))!; let en = DateFormatter(); en.locale = Locale(identifier: "en_US_POSIX"); en.timeZone = cal.timeZone
+  var days: [Day] = (0..<total).map { i in let t = cal.date(byAdding: .day, value: i, to: start)!, k = cal.dateComponents([.month, .day], from: t); en.dateFormat = "EEEE"; let w = en.string(from: t); en.dateFormat = "MMMM"
+    return Day(yr: String(year), total: total, seed: (year-2027)*104729, m: k.month!, d: k.day!, doy: i+1, wd: w, mon: en.string(from: t)) }
   var bank: [String: [String]] = [:], cur = "", order: [String] = []
   for l in try! String(contentsOf: here.appendingPathComponent("quotes.txt"), encoding: .utf8).split(separator: "\n") { if l.hasPrefix("#") { cur = String(l.dropFirst()); order.append(cur) } else { bank[cur, default: []].append(String(l)) } }
   var spec: [String: [String]] = [:]; for l in try! String(contentsOf: here.appendingPathComponent("specials.txt"), encoding: .utf8).split(separator: "\n") { let f = l.split(separator: "|", omittingEmptySubsequences: false).map(String.init); spec[f[0]] = f }
-  var r = RNG(s: 20270101), last: [String: Int] = [:], used: [String] = [], palLast: [String: Int] = [:], combo = Set<String>()
-  for i in days.indices { if let f = spec[days[i].key] { days[i].scene = f[1]; days[i].pal = f[2]; days[i].label = f[3]; days[i].quote = f[4] } }
+  let full = bank, named = info.specials
+  var r = RNG(s: UInt64(20270101+(year-2027)*7_368_787)), last: [String: Int] = [:], used: [String] = [], palLast: [String: Int] = [:], combo = Set<String>()
+  for i in days.indices { if let n = named[days[i].key], let f = spec[n] { days[i].scene = f[1]; days[i].pal = f[2]; days[i].label = f[3]; days[i].quote = f[4].replacingOccurrences(of: "{total}", with: "\(total)") } }
   var prevLayout = -1, prevFlip = false
   for i in days.indices {
     if days[i].scene.isEmpty {
       // most quotes left first, never within 20 days of the last or next use
-      let ok = order.filter { s in !(bank[s]!.isEmpty) && i-(last[s] ?? -99) > 20 && !(1...12).contains { i+$0 < 365 && days[i+$0].scene == s } && !(bands.contains(s) && i > 0 && bands.contains(days[i-1].scene)) }
+      var ok = order.filter { s in !(bank[s]!.isEmpty) && i-(last[s] ?? -99) > 20 && !(1...12).contains { i+$0 < total && days[i+$0].scene == s } && !(bands.contains(s) && i > 0 && bands.contains(days[i-1].scene)) }
+      if ok.isEmpty { ok = order.filter { i-(last[$0] ?? -99) > 12 && !(bands.contains($0) && bands.contains(days[i-1].scene)) }; for s in ok where bank[s]!.isEmpty { bank[s] = full[s]! } }
       let top = ok.map { bank[$0]!.count }.max()!; let c0 = ok.filter { bank[$0]!.count >= top }; let s = c0[r.i(c0.count)]
       days[i].scene = s; let q = r.i(bank[s]!.count); days[i].quote = bank[s]!.remove(at: q) }
     let s = days[i].scene; last[s] = i
-    if days[i].pal.isEmpty && !s.hasPrefix("approved") { let set = seasons[days[i].m-1]; let nextP = i+1 < 365 ? days[i+1].pal : ""; let prev = i > 0 && !days[i-1].pal.isEmpty ? pname(days[i-1].pal) : nil
+    if days[i].pal.isEmpty && !s.hasPrefix("approved") { let set = seasons[days[i].m-1]; let nextP = i+1 < total ? days[i+1].pal : ""; let prev = i > 0 && !days[i-1].pal.isEmpty ? pname(days[i-1].pal) : nil
       let f = set.filter { i-(palLast[$0] ?? -99) > 4 && $0 != nextP && !combo.contains(s+$0) }; let use = f.isEmpty ? set.filter { i-(palLast[$0] ?? -99) > 2 } : f
       let want = use.filter { prev == nil || pal[$0]!.light != prev!.light }; let z = want.isEmpty || r.u() < 0.25 ? use : want; days[i].pal = z[r.i(z.count)] }
     palLast[days[i].pal] = i; combo.insert(s+days[i].pal); used.append(s)
     var l = r.i(4); while l == prevLayout { l = r.i(4) }; prevLayout = l; days[i].layout = l
     prevFlip = noFlip.contains(s) || bands.contains(s) ? false : (r.u() < 0.7 ? !prevFlip : prevFlip); days[i].flip = prevFlip
     days[i].light = r.i(6) }
+  if year == 2026 { days.replaceSubrange(362..<365, with: eve()) }
   return days }
 
-/// the last days of 2026
+/// the last days of 2026, when it all started
 func eve() -> [Day] { [
   Day(yr: "2026", m: 12, d: 29, doy: 363, wd: "Tuesday", mon: "December", scene: "hill", pal: "petrol", quote: "Nearly there. It is all downhill from here.", layout: 0, light: 2),
   Day(yr: "2026", m: 12, d: 30, doy: 364, wd: "Wednesday", mon: "December", scene: "record", pal: "vermilion", quote: "Last song of the album. Turn it up.", layout: 1, flip: true, light: 5),
@@ -59,7 +63,7 @@ var bandLine: F { 480+E*0.2 }
 func captions(_ x: F, _ d: Day, _ step: F = 390) { let z: F = 27
   small(d.wd, z, x, 118+capY); if !d.label.isEmpty { small(d.label, z, x, 152+capY) }
   if !showCount { return }
-  small("Day \(d.doy)", z, x+step, 118+capY); small("of 365", z, x+step, 152+capY); if d.doy < 365 { small("\(365-d.doy)", z, x+step*2, 118+capY); small("to go", z, x+step*2, 152+capY) } else { small("Done", z, x+step*2, 118+capY) } }
+  small("Day \(d.doy)", z, x+step, 118+capY); small("of \(d.total)", z, x+step, 152+capY); if d.doy < d.total { small("\(d.total-d.doy)", z, x+step*2, 118+capY); small("to go", z, x+step*2, 152+capY) } else { small("Done", z, x+step*2, 118+capY) } }
 func quote(_ t: String, _ x: F, bottom: F, _ z: F = 42, _ w: F = 760, _ h: Int? = nil) { if !showQuote { return }; let l = wrap(t, z, w); for (i, s) in l.enumerated() { small(s, z, x, bottom-F(l.count-1-i)*z*1.2, h) } }
 
 func sideText(_ d: Day, _ x: F) { let w: F = 850; captions(x, d); let D = "\(d.d)"
@@ -86,7 +90,7 @@ func stairsDay(_ d: Day) { c.saveGState(); c.translateBy(x: 0, y: E*0.6); let z:
   let q = wrap(d.quote, 42, 2450-x2-46); if showQuote { for (i, s) in q.enumerated() { small(s, 42, x2+46, 640+F(i)*52, h) } }; c.restoreGState() }
 
 func art(_ d: Day) -> CGImage { switch d.scene { case "approved-swiss": return Approved.swiss(); case "approved-balance": return Approved.balance(); case "approved-stairs": return Approved.stairs(); default: break }
-  p = dark ? night(pname(d.pal)) : pname(d.pal); g = RNG(s: UInt64(d.doy)*7919+97); for _ in 0..<8 { _ = g.next() }; doy = d.doy; mirror = 1
+  p = dark ? night(pname(d.pal)) : pname(d.pal); g = RNG(s: UInt64(d.doy*7919+97+d.seed+(d.seed < 0 ? 1_000_000_007 : 0))); for _ in 0..<8 { _ = g.next() }; doy = d.doy; yearDays = d.total; level = d.label == "First day of spring"; mirror = 1
   return layer { x in c = x; let f = g.u() < 0.5; lin(c, P(f ? 0 : W, 0), P(f ? W : 0, H), [(0, col(p.bg.0)), (1, col(p.bg.1))])
     if d.scene == "stairs" { stairsDay(d); return }
     let band = bands.contains(d.scene); c.saveGState()

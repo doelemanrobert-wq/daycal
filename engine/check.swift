@@ -14,7 +14,7 @@ for (i, l) in try! String(contentsOfFile: a[2], encoding: .utf8).split(separator
   let got = r.results!.map { $0.topCandidates(1)[0].string }, all = n(got.joined()); var miss: [String] = []
   for fmt in ["EEEE", "MMMM", "yyyy"] { f.dateFormat = fmt; if !all.contains(n(f.string(from: t))) { miss.append(f.string(from: t)) } }
   let d = "\(cal.component(.day, from: t))"; if !got.contains(where: { $0.split(whereSeparator: { !$0.isNumber }).contains { $0 == d } }) { miss.append("day "+d) }
-  if !all.contains("day\(dy)") { miss.append("Day \(dy)") }; if dy < 365 && !all.contains("\(365-dy)") { miss.append("\(365-dy) to go") }
+  if !all.contains("day\(dy)") { miss.append("Day \(dy)") }; let total = cal.range(of: .day, in: .year, for: t)!.count; if dy < total && !all.contains("\(total-dy)") { miss.append("\(total-dy) to go") }
   let words = p[9].split(separator: " ").map { n(String($0)) }.filter { $0.count > 2 }, hit = words.filter { all.contains($0) }.count; if Double(hit) < Double(words.count)*0.8 { miss.append("quote: "+p[9]) }
   if !p[8].isEmpty && !all.contains(n(p[8])) { miss.append("label: "+p[8]) }
   if !miss.isEmpty { print(iso, p[3], miss.joined(separator: "; "), "| read:", got.joined(separator: " / ")) } } }

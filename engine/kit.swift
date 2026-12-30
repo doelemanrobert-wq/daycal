@@ -18,7 +18,7 @@ var c: CGContext!          // current canvas
 var p: Pal!                // current palette
 var g = RNG(s: 1)          // seeded per day
 var mirror: F = 1          // -1 while art is flipped
-var doy = 1
+var doy = 1, yearDays = 365, level = false   // level: the seesaw on the first day of spring
 
 func col(_ h: Int, _ a: F = 1) -> CGColor { CGColor(colorSpace: cs, components: [F(h>>16&255)/255, F(h>>8&255)/255, F(h&255)/255, a])! }
 func layer(_ draw: (CGContext) -> Void) -> CGImage {

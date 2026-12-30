@@ -1,4 +1,4 @@
-// Daily Wallpaper 2027: menu bar app that sets the wallpaper of the day.
+// DayCal, a calendar daily wallpaper app: sets the wallpaper of the day from the menu bar.
 import AppKit
 import ServiceManagement
 
@@ -23,7 +23,12 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   var on: Bool { get { dry?.on ?? UserDefaults.standard.bool(forKey: "enabled") } set { if dry != nil { dry!.on = newValue } else { UserDefaults.standard.set(newValue, forKey: "enabled") } } }
 
   func applicationDidFinishLaunching(_ n: Notification) {
-    UserDefaults.standard.register(defaults: ["enabled": true])
+    if dry == nil { let u = UserDefaults.standard
+      // the app this one replaces: stop it, so they do not both set the wallpaper, and take over its settings
+      for a in NSRunningApplication.runningApplications(withBundleIdentifier: Spaces.oldID) { a.forceTerminate() }
+      if !u.bool(forKey: "tookOver") { Spaces.takeOver(); let old = UserDefaults(suiteName: Spaces.oldID)
+        for k in ["enabled", "style", "showCount", "showQuote"] where u.object(forKey: k) == nil { if let v = old?.object(forKey: k) { u.set(v, forKey: k) } }; u.set(true, forKey: "tookOver") }
+      u.register(defaults: ["enabled": true]) }
     let menu = NSMenu(); menu.delegate = self; menu.autoenablesItems = false; item.menu = menu
     let ws = NSWorkspace.shared.notificationCenter
     for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification, NSWorkspace.sessionDidBecomeActiveNotification] { ws.addObserver(self, selector: #selector(refresh), name: name, object: nil) }
@@ -81,15 +86,15 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     case .alertSecondButtonReturn: return .terminateNow
     default: return .terminateCancel } }
 
-  func icon() { let i = NSImage(systemSymbolName: on ? "sun.horizon.fill" : "sun.horizon", accessibilityDescription: on ? "Daily Wallpaper is on" : "Daily Wallpaper is off"); i?.isTemplate = true
-    item.button?.image = i; item.button?.appearsDisabled = !on; item.button?.toolTip = on ? "Daily Wallpaper: on" : "Daily Wallpaper: off" }
+  func icon() { let i = NSImage(systemSymbolName: on ? "sun.horizon.fill" : "sun.horizon", accessibilityDescription: on ? "DayCal is on" : "DayCal is off"); i?.isTemplate = true
+    item.button?.image = i; item.button?.appearsDisabled = !on; item.button?.toolTip = on ? "DayCal: on" : "DayCal: off" }
 
   func menuNeedsUpdate(_ m: NSMenu) { m.removeAllItems()
     func add(_ t: String, _ a: Selector?, _ check: Bool? = nil, enabled: Bool = true) { let i = NSMenuItem(title: t, action: a, keyEquivalent: ""); i.target = self; i.isEnabled = enabled && a != nil; if let c = check { i.state = c ? .on : .off }; m.addItem(i) }
     let f = DateFormatter(); f.locale = Locale(identifier: "en_GB"); f.dateFormat = "EEEE d MMMM yyyy"
     add(f.string(from: now()), nil)
     if let p = problem { add("Could not set the wallpaper: \(p)", nil) }
-    else if !Painter.exists(now()) { add("No wallpaper for this date (the set runs to 31 December 2027)", nil) }
+    else if !Painter.exists(now()) { add("No wallpaper for this year", nil) }
     if !on { add("Daily change is off", nil) }
     m.addItem(.separator()); add("New wallpaper every day", #selector(toggle), on)
     let sub = NSMenu(); sub.autoenablesItems = false
@@ -104,7 +109,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let q = NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"); m.addItem(q) }
   @objc func toggle() { on.toggle(); preview = nil; wish += 1; refresh() }
   @objc func setStyle(_ i: NSMenuItem) { style = i.tag; appearanceChanged() }
-  @objc func random() { let d = cal.date(byAdding: .day, value: Int.random(in: 0..<365), to: cal.date(from: DateComponents(year: 2027, month: 1, day: 1, hour: 12))!)!; preview = d; show(d) }
+  @objc func random() { let d = cal.date(byAdding: .day, value: Int.random(in: 1...365), to: now())!; preview = d; show(d) }
   @objc func today() { preview = nil; on = true; refresh() }   // showing today means: keep it up to date
   @objc func login() { let s = SMAppService.mainApp
     do { if s.status == .enabled { try s.unregister() } else { try s.register(); if s.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() } } }
@@ -148,7 +153,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--draw") { let k = CommandLine.
     print(u?.lastPathComponent ?? "FAILED", Spaces.isOurs(u), String(format: "%.2f s", Date().timeIntervalSince(t))) } } }; Painter.tidy(); exit(0) }
 // --day-test: plays a few days with a simulated clock, without touching the desktop or the preferences
 if CommandLine.arguments.contains("--day-test") { dry = (false, []); _ = NSApplication.shared
-  func at(_ m: Int, _ d: Int, _ h: Int, _ min: Int = 0) { let t = cal.date(from: DateComponents(year: m == 12 ? 2026 : 2027, month: m, day: d, hour: h, minute: min))!; now = { t } }
+  func at(_ m: Int, _ d: Int, _ h: Int, _ min: Int = 0, _ y: Int? = nil) { let t = cal.date(from: DateComponents(year: y ?? (m == 12 ? 2026 : 2027), month: m, day: d, hour: h, minute: min))!; now = { t } }
   func wake(_ n: Notification.Name) { NSWorkspace.shared.notificationCenter.post(name: n, object: nil) }
   var fails = 0
   func expect(_ what: String, _ k: String?) { let end = Date().addingTimeInterval(3); while Date() < end && (k == nil || dry!.set.last?.hasPrefix(k!) != true) { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
@@ -159,17 +164,26 @@ if CommandLine.arguments.contains("--day-test") { dry = (false, []); _ = NSAppli
   t.preview = cal.date(from: DateComponents(year: 2027, month: 6, day: 5, hour: 12)); t.show(t.preview!); expect("preview 5 June", "2027-06-05")
   at(1, 1, 8); wake(NSWorkspace.screensDidWakeNotification); expect("next day, only the screen wakes", "2027-01-01")
   at(1, 2, 0); NotificationCenter.default.post(name: .NSCalendarDayChanged, object: nil); expect("awake at midnight", "2027-01-02")
+  at(12, 31, 12, 0, 2027); wake(NSWorkspace.didWakeNotification); expect("last day of 2027", "2027-12-31"); at(1, 1, 0, 0, 2028); NotificationCenter.default.post(name: .NSCalendarDayChanged, object: nil); expect("into 2028", "2028-01-01")
+  at(2, 29, 8, 0, 2028); wake(NSWorkspace.didWakeNotification); expect("leap day", "2028-02-29"); at(7, 4, 8, 0, 2041); wake(NSWorkspace.didWakeNotification); expect("some day in 2041", "2041-07-04")
   t.toggle(); expect("switch turned off", nil); at(1, 3, 9); wake(NSWorkspace.didWakeNotification); expect("next day with the switch off", nil)
   print("memory in use after drawing: \(memoryMB()) MB"); print(fails == 0 ? "day change works" : "\(fails) failed"); exit(fails == 0 ? 0 : 1) }
 // --selftest <folder>: checks every date and draws some days for several screens into a folder, without touching the desktop
 if let i = CommandLine.arguments.firstIndex(of: "--selftest") { let out = URL(fileURLWithPath: CommandLine.arguments[i+1])
-  var bad = 0, n = 0, d = cal.date(from: DateComponents(year: 2026, month: 12, day: 29))!; let first = d
-  while cal.component(.year, from: d) < 2028 { n += 1; if !Painter.exists(d) || !Painter.exists(nextMidnight(after: d).addingTimeInterval(-1)) { bad += 1 }; d = nextMidnight(after: d) }
-  print("days: \(n), missing: \(bad), outside the range is empty: \(!Painter.exists(first.addingTimeInterval(-1)) && !Painter.exists(d))")
+  var bad = 0, n = 0, d = cal.date(from: DateComponents(year: 2026, month: 1, day: 1))!
+  while cal.component(.year, from: d) < 2041 { n += 1; if !Painter.exists(d) || Painter.day(Painter.key(d)) == nil || Painter.key(nextMidnight(after: d).addingTimeInterval(-1)) != Painter.key(d) { bad += 1 }; d = nextMidnight(after: d) }
+  print("days 2026-2040: \(n), missing: \(bad)")
   for (name, z) in [("ultrawide", CGSize(width: 3840, height: 1620)), ("16x9", CGSize(width: 1920, height: 1080)), ("16x10", CGSize(width: 1440, height: 900)), ("macbook14", CGSize(width: 1512, height: 982)), ("macbook16", CGSize(width: 1728, height: 1117))] {
-    let s = Painter.shape(z), t = Date(); dark = name == "macbook14"; S = F(s.w)/W; H = F(s.h)/S; let ok = save(grain(art(Painter.days["2027-06-21"]!), 172), out.appendingPathComponent("\(name).heic"))
+    let s = Painter.shape(z), t = Date(); dark = name == "macbook14"; S = F(s.w)/W; H = F(s.h)/S; let ok = save(grain(art(Painter.day("2027-06-21")!), 172), out.appendingPathComponent("\(name).heic"))
     print("\(name): \(s.w) x \(s.h), saved: \(ok), \(String(format: "%.2f", Date().timeIntervalSince(t))) s") }
-  exit(bad == 0 && n == 368 ? 0 : 1) }
+  exit(bad == 0 && n == 5479 ? 0 : 1) }
+// --takeover-test <empty folder>: takes over from an older version in a test folder
+if let i = CommandLine.arguments.firstIndex(of: "--takeover-test") { let r = URL(fileURLWithPath: CommandLine.arguments[i+1]), a = r.appendingPathComponent("old"), b = r.appendingPathComponent("new"), n = "your-wallpapers.plist"
+  try! FileManager.default.createDirectory(at: a, withIntermediateDirectories: true); try! Data("mine".utf8).write(to: a.appendingPathComponent(n)); Spaces.takeOver(from: a, to: b)
+  func read(_ f: URL) -> String { (try? String(contentsOf: f.appendingPathComponent(n), encoding: .utf8)) ?? "-" }
+  let copied = read(b) == "mine"; try! Data("newer".utf8).write(to: b.appendingPathComponent(n)); Spaces.takeOver(from: a, to: b); let kept = read(b) == "newer" && read(a) == "mine"
+  let known = [Spaces.oldFolder, Spaces.folder].allSatisfy { Spaces.isOurs($0.appendingPathComponent("Drawn/x.heic")) }
+  print("copied: \(copied); newer list kept: \(kept); drawings of both versions recognised: \(known); old settings readable: \(UserDefaults(suiteName: Spaces.oldID)?.object(forKey: "enabled") != nil)"); exit(copied && kept && known ? 0 : 1) }
 let app = NSApplication.shared, delegate = App(); app.delegate = delegate; app.setActivationPolicy(.accessory)
 if CommandLine.arguments.contains("--which") { print("Mac is in \(delegate.night ? "dark" : "light") mode; today: \(Painter.key(Date())), known: \(Painter.exists(Date()))"); for s in NSScreen.screens { print("screen \(s.localizedName), \(s.shape)") }; exit(0) }
 app.run()

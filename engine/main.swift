@@ -1,6 +1,6 @@
-// render <outdir> <width in pixels> <all|MM-DD,...|i/n> [--ratio 1.6] [--dark] [--nocount] [--noquote] [--2026] [--jpg] [--list]
+// render <outdir> <width in pixels> <all|MM-DD,...|i/n> [--ratio 1.6] [--dark] [--nocount] [--noquote] [--year 2028] [--jpg] [--list]
 import AppKit
-let A = CommandLine.arguments, days = A.contains("--2026") ? eve() : plan(); dark = A.contains("--dark"); showCount = !A.contains("--nocount"); showQuote = !A.contains("--noquote")
+let A = CommandLine.arguments, year = A.firstIndex(of: "--year").map { Int(A[$0+1])! } ?? 2027, days = plan(year); dark = A.contains("--dark"); showCount = !A.contains("--nocount"); showQuote = !A.contains("--noquote")
 if A.contains("--list") { for d in days { print([String(d.doy), d.yr+"-"+d.key, d.wd, d.scene, d.pal, "\(d.layout)", d.flip ? "flip" : "-", "\(d.light)", d.label, d.quote].joined(separator: "|")) }; exit(0) }
 if let i = A.firstIndex(of: "--ratio") { H = W/F(Double(A[i+1])!) }
 let out = URL(fileURLWithPath: A[1]); S = F(Double(A[2])!)/W; let sel = A[3]

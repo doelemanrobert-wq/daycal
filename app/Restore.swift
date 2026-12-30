@@ -2,7 +2,12 @@
 import AppKit
 
 extension Spaces {
-  static let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Daily Wallpaper 2027")
+  static let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("DayCal")
+  /// DayCal was called Daily Wallpaper 2027 up to version 2.3
+  static let oldFolder = folder.deletingLastPathComponent().appendingPathComponent("Daily Wallpaper 2027"), oldID = "local.daisy.daily-wallpaper-2027"
+  /// takes over the remembered wallpapers of the old app; nothing is removed or overwritten
+  static func takeOver(from a: URL = oldFolder, to b: URL = folder) { let fm = FileManager.default; try? fm.createDirectory(at: b, withIntermediateDirectories: true)
+    for n in ["your-wallpapers.plist", "wallpaper-settings-before.plist"] where !fm.fileExists(atPath: b.appendingPathComponent(n).path) { try? fm.copyItem(at: a.appendingPathComponent(n), to: b.appendingPathComponent(n)) } }
   static let savedFile = folder.appendingPathComponent("your-wallpapers.plist")
 
   static func image(_ part: Any?) -> URL? {
@@ -10,7 +15,7 @@ extension Spaces {
     guard let b = (d?["Desktop"] ?? d?["Linked"]) as? Dict, let ch = (b["Content"] as? Dict)?["Choices"] as? [Dict], let raw = ch.first?["Configuration"] as? Data,
           let c = try? PropertyListSerialization.propertyList(from: raw, format: nil) as? Dict, let s = (c["url"] as? Dict)?["relative"] as? String else { return nil }
     return URL(string: s) }
-  static func isOurs(_ u: URL?) -> Bool { guard let s = u?.path else { return false }; return s.contains("Daily Wallpaper 2027.app/Contents/Resources/Wallpapers") || s.contains("Application Support/Daily Wallpaper 2027/Drawn/") }
+  static func isOurs(_ u: URL?) -> Bool { guard let s = u?.path else { return false }; return s.contains("Application Support/DayCal/Drawn/") || s.contains("Daily Wallpaper 2027.app/Contents/Resources/Wallpapers") || s.contains("Application Support/Daily Wallpaper 2027/Drawn/") }
   static func hasDesktop(_ p: Any) -> Bool { let d = p as? Dict; return d?["Desktop"] != nil || d?["Linked"] != nil }
 
   /// Visits every wallpaper setting in the file: general, per display, per Space, and per display within a Space.

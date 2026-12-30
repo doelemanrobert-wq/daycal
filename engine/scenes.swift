@@ -11,7 +11,7 @@ func star(_ x: F, _ y: F, _ r: F, _ n: Int, _ inner: F) -> CGPath { poly((0..<n*
 func floorBar(_ y: F) { shp(box(onScreen(1100), y, W, 26), (p.d, p.d)) }
 
 let scenes: [String: () -> Void] = [
-"balance": { let t = [0, -5, 4, 0, 6][g.i(5)] as F, y: F = 676, x: F = 1800, k = g.i(3), l = g.i(4), m = (l+1+g.i(3)) % 4
+"balance": { let tilt = [0, -5, 4, 0, 6][g.i(5)] as F, t = level ? 0 : tilt, y: F = 676, x: F = 1800, k = g.i(3), l = g.i(4), m = (l+1+g.i(3)) % 4
   for i in 0..<6 { line(arcp(x, y, 260+F(i)*88, 180, 360), 1.5, p.ink, 0.22) }
   shp(poly([(x, y+30), (x+290, bot+60), (x-290, bot+60)]), pick(k)); shp(rot(box(x-690, y, 1380, 34), x, y, t), (p.d, p.d))
   shp(rot(things(l, x-480, y, 180), x, y, t), pick(k+1)); shp(rot(things(m, x+480, y, 180), x, y, t), pick(k+2)) },
@@ -73,7 +73,7 @@ let scenes: [String: () -> Void] = [
 "arches": { let k = g.i(3), x: F = 1840; for i in 0..<6 { shp(arch(x+F(i)*8, 1220-F(i)*190, 70+F(i)*108, bot+60), i == 5 ? p.n : i % 3 == 2 ? (p.d, p.d) : pick(k+i), lift: 1.1) }; shp(circ(x+44, 1000, 44), p.a, lift: 0.5) },
 "waves": { let k = g.i(3); shp(circ(g.r(1500, 2150), 760, 130), p.a); for i in 0..<5 { shp(wavePath(745+F(i)*76, 34-F(i)*3, 900-F(i)*70, g.u()), i == 2 ? p.n : pick(k+i+1), lift: 0.9, vertical: true) } },
 "hill": { let f = { (x: F) -> F in 1010-(330+E*0.45)*exp(-pow((x-1420)/560, 2)) }; let m = CGMutablePath(); m.move(to: P(-60, bot+80)); var x: F = -60; while x <= W+60 { m.addLine(to: P(x, f(x))); x += 8 }; m.addLine(to: P(W+60, bot+80)); m.closeSubpath()
-  let r: F = 84, bx = 160+F(doy)/365*2240, sl = (f(bx+4)-f(bx-4))/8, n = sqrt(1+sl*sl); let q = P(bx+sl/n*r, f(bx)-r/n); shp(m, pick(g.i(2)+1), vertical: true); let tr = CGMutablePath(); x = 0; tr.move(to: P(0, f(0)-r)); while x < bx-r { tr.addLine(to: P(x, f(x)-r)); x += 8 }
+  let r: F = 84, bx = 160+F(doy)/F(yearDays)*2240, sl = (f(bx+4)-f(bx-4))/8, n = sqrt(1+sl*sl); let q = P(bx+sl/n*r, f(bx)-r/n); shp(m, pick(g.i(2)+1), vertical: true); let tr = CGMutablePath(); x = 0; tr.move(to: P(0, f(0)-r)); while x < bx-r { tr.addLine(to: P(x, f(x)-r)); x += 8 }
   line(tr, 3, p.ink, 0.5, dash: [2, 16]); shp(circ(q.x, q.y, r), p.a); line(pl([(bx, f(bx)+40), (bx, f(bx)+76)]), 3, p.n.0, 0.9) },
 "capsules": { let k = g.i(3), up = [0.62, 0.95, 0.74, 1.0, 0.55, 0.84] as [F], o = [0, 40, 130, 20, 180, 90] as [F], m = g.i(6)
   for i in 0..<7 { let x = 1165+F(i)*212, q = o[(i+m) % 6], l = up[(i+m) % 6]*820; shp(pill(x+q*0.5, 990-q*0.8, x+(q+l)*0.5, 990-(q+l)*0.8, 118), i % 4 == 3 ? p.n : pick(k+i)) }; shp(circ(1190, 250, 74), pick(k+2)) },

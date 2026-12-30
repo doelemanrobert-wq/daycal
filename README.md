@@ -1,12 +1,13 @@
-# Daily Wallpaper 2027
+# DayCal
 
-A small macOS menu bar app that gives you a new wallpaper every day of 2027 (and the last three days of 2026). Each one shows the date, a quote and its own paper cut-out scene, somewhere between Swiss posters and Bauhaus.
+**A calendar daily wallpaper app.** A small macOS menu bar app that gives you a new wallpaper every day. Each one shows the date, a quote and its own paper cut-out scene, somewhere between Swiss posters and Bauhaus.
 
 ![Eight of the wallpapers](docs/preview.jpg)
 ![The same days in dark mode](docs/preview-dark.jpg)
 
 ## What it does
 
+- Keeps going every year: each year is shuffled differently, and Easter, the seasons, King's Day and leap days land on the right date
 - Draws each wallpaper on your Mac, so there are no image files in the app and it works offline
 - Fits the shape of every connected screen: 5120 pixels wide for ultrawide, 3840 pixels wide for 16:9, 16:10 and MacBook screens
 - Has a light and a dark version of every day, and follows the Mac's appearance
@@ -22,9 +23,11 @@ You need Apple's command line tools (`xcode-select --install`).
 ./app/build.sh
 ```
 
-This makes `Daily Wallpaper 2027.app` in this folder. Drag it to Applications and open it. The app is signed for local use only and is not notarized, so on another Mac macOS will warn before opening it.
+This makes `DayCal.app` in this folder. Drag it to Applications and open it. The app is signed for local use only and is not notarized, so on another Mac macOS will warn before opening it.
 
-It was made and tested on macOS 27.
+It is built for macOS 14 Sonoma and later, on Apple silicon and Intel. So far it has only been tested on macOS 27.
+
+DayCal replaces Daily Wallpaper 2027 (version 2.3 and earlier). On first start it stops that app and takes over its settings and the wallpapers it remembered.
 
 ## Good to know
 
@@ -37,6 +40,7 @@ macOS can only set the wallpaper of the Space in view. To update the others, the
 | `app/` | The menu bar app: setting, restoring and caching wallpapers |
 | `engine/` | The drawing engine: scenes, palettes, dark mode, layout per screen shape |
 | `engine/quotes.txt` | The quotes, grouped by scene |
+| `engine/calendar.swift` | Finds the special days of any year |
 | `engine/specials.txt` | Special days, with their own scene, colors and quote |
 
 Raise `Painter.version` in `app/Painter.swift` when you change a design, so older drawings are not reused.
@@ -46,9 +50,9 @@ Raise `Painter.version` in `app/Painter.swift` when you change a design, so olde
 These do not change your desktop:
 
 ```bash
-"Daily Wallpaper 2027.app/Contents/MacOS/DailyWallpaper" --day-test
+./DayCal.app/Contents/MacOS/DayCal --day-test
 ```
 
 ```bash
-"Daily Wallpaper 2027.app/Contents/MacOS/DailyWallpaper" --selftest /tmp
+./DayCal.app/Contents/MacOS/DayCal --selftest /tmp
 ```
