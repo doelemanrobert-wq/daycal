@@ -1,74 +1,94 @@
-# DayCal
+# DayCal for Omarchy
 
-**A calendar daily wallpaper app.** A small macOS menu bar app that gives you a new wallpaper every day. Each one shows the date, a quote and its own paper cut-out scene, somewhere between Swiss posters and Bauhaus.
+**A new calendar wallpaper every day.** DayCal is a plugin for the [Omarchy](https://omarchy.org) bar. Each day has its own wallpaper with the date, a quote and a paper cut-out scene, somewhere between Swiss posters and Bauhaus.
 
-![Eight of the wallpapers](docs/preview.jpg)
-![The same days in dark mode](docs/preview-dark.jpg)
+![Eight of the wallpapers](linux/docs/preview-light.jpg)
+![The same days in dark mode](linux/docs/preview-dark.jpg)
 
 ## What it does
 
+- Shows a new wallpaper just after midnight, or when your computer wakes up or you log in
+- Has a light and a dark version of every day, and follows your Omarchy theme
 - Keeps going every year: each year is shuffled differently, and Easter, the seasons, King's Day and leap days land on the right date
-- Draws each wallpaper on your Mac, so there are no image files in the app and it works offline
-- Fits the shape of every connected screen: 5120 pixels wide for 21:9 and 32:9 ultrawide, 3840 pixels wide for 16:9, 16:10 and MacBook screens
-- Has a light and a dark version of every day, and follows the Mac's appearance
-- Updates all open Spaces
-- Can hide the day count and the quote
-- Remembers your own wallpaper and can put it back, from the menu or when you quit
+- Draws each wallpaper on your computer, so it works offline
+- Fits the shape of your screen, from 16:10 to 32:9 ultrawide
+- Remembers your own wallpaper for each theme and can put it back
 
-## Download
+## The menu
 
-**[Download DayCal for Mac](https://github.com/doelemanrobert-wq/daycal/releases/latest/download/DayCal.zip)** (macOS 14 Sonoma or later, Apple silicon and Intel)
+Click the DayCal icon in the bar to turn the daily change on or off, choose light or dark, hide the day count or the quote, preview a random day, or go back to your own wallpaper.
 
-1. Open the zip file and drag **DayCal** to your Applications folder.
-2. Open DayCal. macOS says it can't check the app. Click **Done**.
-3. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to DayCal. You only do this once. On macOS 14, hold Control, click DayCal and choose **Open**.
+![The DayCal menu in the Omarchy bar](linux/docs/menu.jpg)
 
-DayCal then lives in the menu bar, at the top right of your screen.
+## Install
 
-**Why the warning?** DayCal is a free hobby project and has not been checked ("notarized") by Apple, which requires a paid developer account. Only open it if you downloaded it from this page. If you would rather not, you can read the code and build it yourself.
+1. Install the font (Nimbus Sans) and what is needed to build DayCal:
 
-So far DayCal has only been tested on macOS 27. If something goes wrong on an older version, please [open an issue](https://github.com/doelemanrobert-wq/daycal/issues).
+   ```bash
+   omarchy pkg add gsfonts gcc pkgconf cairo freetype2 harfbuzz libjpeg-turbo jq
+   ```
 
-## Build it yourself
+2. Download DayCal:
 
-You need Apple's command line tools (`xcode-select --install`).
+   ```bash
+   git clone --branch linux-omarchy https://github.com/doelemanrobert-wq/daycal.git
+   ```
+
+3. Build and install it:
+
+   ```bash
+   ./daycal/linux/install.sh
+   ```
+
+Today's wallpaper appears and the DayCal icon is added to the right side of your bar. Keep the `daycal` folder: you need it to update or uninstall.
+
+**What the installer changes:** it adds the plugin, a daily timer and a small script that runs when you change themes. All of it is in your home folder. It keeps a copy of your bar settings from before the first install.
+
+DayCal is new on Omarchy and has only been tested on Omarchy 4.6.3. If something goes wrong, please [open an issue](https://github.com/doelemanrobert-wq/daycal/issues) with your Omarchy version and screen resolution.
+
+## Update
 
 ```bash
-./app/build.sh
+git -C daycal pull && ./daycal/linux/install.sh
 ```
 
-This makes `DayCal.app` in this folder. Drag it to Applications and open it.
+## Uninstall
 
-DayCal replaces Daily Wallpaper 2027 (version 2.3 and earlier). On first start it stops that app and takes over its settings and the wallpapers it remembered.
+This puts your own wallpaper back and removes DayCal. The packages from step 1 stay.
+
+```bash
+./daycal/linux/uninstall.sh
+```
 
 ## Good to know
 
-macOS can only set the wallpaper of the Space in view. To update the others, the app edits macOS's own wallpaper settings file and restarts the wallpaper process (`app/Spaces.swift`). That file is undocumented, so a macOS update could break this part. The app makes a backup first, changes nothing if the file looks unfamiliar, and then updates each Space when you switch to it.
+- **More than one screen:** Omarchy shows the same wallpaper on every screen. DayCal draws it for the largest one, so a screen with another shape shows part of it.
+- **Changing themes:** Omarchy first shows the theme's own background for a moment, then DayCal takes over.
 
 ## How it is organized
 
 | Folder | What is in it |
 | --- | --- |
-| `app/` | The menu bar app: setting, restoring and caching wallpapers |
-| `engine/` | The drawing engine: scenes, palettes, dark mode, layout per screen shape |
-| `linux/` | Handover and reference images for a Linux version (not built yet) |
+| `linux/plugin/` | The bar icon, the menu and the `daycal` helper that sets the wallpaper |
+| `linux/engine/` | The program that draws the wallpapers |
+| `linux/system/` | The daily timer and the theme script |
 | `engine/quotes.txt` | The quotes, grouped by scene |
-| `engine/calendar.swift` | Finds the special days of any year |
 | `engine/specials.txt` | Special days, with their own scene, colors and quote |
+| `app/` and the rest of `engine/` | The original Mac app, which the Omarchy version is based on |
 
-Raise `Painter.version` in `app/Painter.swift` when you change a design, so older drawings are not reused.
+Raise `version` in `linux/plugin/daycal` when you change a design, so older drawings are not reused.
 
 ## Test it
 
-These do not change your desktop:
+This builds the drawing program and tests the plugin in a temporary home folder, without changing your desktop:
 
 ```bash
-./DayCal.app/Contents/MacOS/DayCal --day-test
+./daycal/linux/build.sh && ./daycal/linux/test.sh
 ```
 
-```bash
-./DayCal.app/Contents/MacOS/DayCal --selftest /tmp
-```
+## Looking for the Mac app?
+
+DayCal started as a macOS menu bar app. You can still get it from the [releases page](https://github.com/doelemanrobert-wq/daycal/releases/latest).
 
 ## Contribute
 
