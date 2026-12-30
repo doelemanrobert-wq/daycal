@@ -51,7 +51,7 @@ macOS can only set the wallpaper of the Space in view. To update the others, the
 | --- | --- |
 | `app/` | The menu bar app: setting, restoring and caching wallpapers |
 | `engine/` | The drawing engine: scenes, palettes, dark mode, layout per screen shape |
-| `linux/` | The Linux version, a plugin for Omarchy. See [DayCal for Omarchy](https://github.com/doelemanrobert-wq/daycal/tree/linux-omarchy) |
+| `linux/` | The first Linux version. It now has its own project: [DayCal for Omarchy](https://github.com/doelemanrobert-wq/omarchy-daycal) |
 | `engine/quotes.txt` | The quotes, grouped by scene |
 | `engine/calendar.swift` | Finds the special days of any year |
 | `engine/specials.txt` | Special days, with their own scene, colors and quote |
