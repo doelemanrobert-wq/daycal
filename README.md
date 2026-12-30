@@ -15,7 +15,21 @@
 - Can hide the day count and the quote
 - Remembers your own wallpaper and can put it back, from the menu or when you quit
 
-## Build it
+## Download
+
+**[Download DayCal for Mac](https://github.com/doelemanrobert-wq/daycal/releases/latest/download/DayCal.zip)** (macOS 14 Sonoma or later, Apple silicon and Intel)
+
+1. Open the zip file and drag **DayCal** to your Applications folder.
+2. Open DayCal. macOS says it can't check the app. Click **Done**.
+3. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to DayCal. You only do this once. On macOS 14, hold Control, click DayCal and choose **Open**.
+
+DayCal then lives in the menu bar, at the top right of your screen.
+
+**Why the warning?** DayCal is a free hobby project and has not been checked ("notarized") by Apple, which requires a paid developer account. Only open it if you downloaded it from this page. If you would rather not, you can read the code and build it yourself.
+
+So far DayCal has only been tested on macOS 27. If something goes wrong on an older version, please [open an issue](https://github.com/doelemanrobert-wq/daycal/issues).
+
+## Build it yourself
 
 You need Apple's command line tools (`xcode-select --install`).
 
@@ -23,9 +37,7 @@ You need Apple's command line tools (`xcode-select --install`).
 ./app/build.sh
 ```
 
-This makes `DayCal.app` in this folder. Drag it to Applications and open it. The app is signed for local use only and is not notarized, so on another Mac macOS will warn before opening it.
-
-It is built for macOS 14 Sonoma and later, on Apple silicon and Intel. So far it has only been tested on macOS 27.
+This makes `DayCal.app` in this folder. Drag it to Applications and open it.
 
 DayCal replaces Daily Wallpaper 2027 (version 2.3 and earlier). On first start it stops that app and takes over its settings and the wallpapers it remembered.
 
