@@ -47,15 +47,13 @@ func plan(_ year: Int, mac: UInt64) -> [Day] {
     x.turn = g.i(6); x.layout = g.i(4); if i > 0, o[i-1].layout == x.layout { x.layout = (x.layout+1+g.i(3)) % 4 }; x.flip = g.i(5) < 2; x.coin = g.i(2) == 0; x.seed = g.next(); o.append(x) }
   return o }
 
-/// The day `i` of `year`, made anew `n` times. Same input, same result. A special day keeps its theme.
+/// The day `i` of `year`, made anew `n` times. Same input, same result. Everything changes, also on a special day; only its name stays next to the weekday.
 func remake(_ year: [Day], _ i: Int, mac: UInt64, times n: Int) -> Day { var x = year[i], seen = [x]; if n < 1 { return x }
   let near = Set(year[max(0, i-7)...min(year.count-1, i+7)].map { subject($0.scene) }), quotes = Bank(["quotes.txt"], general: ["any", "cradle", "radio"]).full, facts = Bank(["facts.txt"], general: ["any"]).full, used = Set(year.flatMap { [$0.quote, $0.fact] })
-  let name = Year(y: x.y).specials[String(format: "%02d-%02d", x.m, x.d)].flatMap { specialDays[$0] }
   for v in 1...n { var g = RNG(mac &* 7_368_787 &+ UInt64(x.y*1000+i) &* 104_729 &+ UInt64(v)); let was = x
     func words(_ b: [String: [String]], _ old: [String]) -> String { let own = b[subject(x.scene)] ?? [], all = own+b["any"]!; for c in [own.filter { !used.contains($0) && !old.contains($0) }, all.filter { !used.contains($0) && !old.contains($0) }, all.filter { !old.contains($0) }, all] where !c.isEmpty { return g.pick(c) }; return was.quote }
     x.layout = (was.layout+1+g.i(3)) % 4; x.flip = g.i(2) == 0; x.turn = (was.turn+1+g.i(5)) % 6; x.coin.toggle(); x.seed = g.next()
-    if let s = name { let p = s.pals.filter { $0 != was.pal }; x.pal = p.isEmpty ? was.pal : g.pick(p); x.kind = figures[x.scene]!.big && was.kind == .small ? .large : .small }
-    else { let k = g.i(20); x.kind = k < 10 ? .small : k < 17 ? .pattern : .large; let recent = Set(seen.suffix(12).map { subject($0.scene) }), all = scenes(x.kind), fresh = all.filter { !recent.contains(subject($0)) }, best = fresh.filter { !near.contains(subject($0)) }
+    do { let k = g.i(20); x.kind = k < 10 ? .small : k < 17 ? .pattern : .large; let recent = Set(seen.suffix(12).map { subject($0.scene) }), all = scenes(x.kind), fresh = all.filter { !recent.contains(subject($0)) }, best = fresh.filter { !near.contains(subject($0)) }
       x.scene = g.pick(best.isEmpty ? (fresh.isEmpty ? all.filter { $0 != was.scene } : fresh) : best); let colors = Set(seen.suffix(5).map(\.pal)); x.pal = g.pick(pals.indices.filter { !colors.contains($0) })
       x.quote = words(quotes, seen.map(\.quote)); x.fact = words(facts, seen.map(\.fact)) }
     seen.append(x) }

@@ -10,7 +10,7 @@ if a.contains("--check") { var kinds: [Kind: Int] = [:], sceneTwice = 0, palTwic
       if i > 0 { if subject(p[i-1].scene) == subject(d.scene) { sceneTwice += 1 }; if p[i-1].pal == d.pal { palTwice += 1 } }; if i > 1 && p[i-1].kind == d.kind && p[i-2].kind == d.kind { thrice += 1 } }
     let q = p.filter { !$0.special }.map(\.quote), f = p.filter { !$0.special }.map(\.fact); dupQ += q.count-Set(q).count; dupF += f.count-Set(f).count
     if plan(y, mac: mac).map(\.seed) != p.map(\.seed) { same += 1 }
-    for i in stride(from: m, to: 365, by: 40) { var before = p[i]; for n in 1...8 { let r = remake(p, i, mac: mac, times: n); if !r.special && (r.scene == before.scene || r.pal == before.pal || r.quote == before.quote) || r.layout == before.layout || (r.special && r.scene != p[i].scene) { redo += 1 }; before = r } } }
+    for i in Set(stride(from: m, to: 365, by: 40)).union(p.indices.filter { p[$0].special }) { var before = p[i]; for n in 1...8 { let r = remake(p, i, mac: mac, times: n); if subject(r.scene) == subject(before.scene) || r.pal == before.pal || r.quote == before.quote || r.fact == before.fact || r.layout == before.layout || r.label != p[i].label { redo += 1 }; before = r } } }
   // every text has to fit its column in every font
   var wide = 0; for f in faces { face = f; for t in Bank(["quotes.txt", "facts.txt"], general: []).full.values.flatMap({ $0 })+specialDays.values.flatMap({ [$0.quote, $0.fact] }) { for l in wrap(t) { let w = width(l, 27, 0); if w > 760 { wide += 1; print("wide", f.name, Int(w), l) } } } }
   print("texts too wide: \(wide)")
