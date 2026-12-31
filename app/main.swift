@@ -23,7 +23,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   var style: Int { get { Settings.get("style") as? Int ?? 0 } set { Settings.set("style", newValue) } }
   /// parts of the wallpaper the user can hide
   func visible(_ key: String) -> Bool { Settings.get(key) as? Bool ?? true }
-  var chosen: Words { get { (Settings.get("words") as? String).flatMap(Words.init) ?? .quotes } set { Settings.set("words", newValue.rawValue) } }
+  var chosen: Words { get { (Settings.get("words") as? String).flatMap(Words.init) ?? .quotes } set { if newValue == .none, chosen != .none { Settings.set("lastWords", chosen.rawValue) }; Settings.set("words", newValue.rawValue) } }
   var fontIndex: Int { faces.firstIndex { $0.name == Settings.get("font") as? String } ?? 0 }
   /// the random number of this Mac, made once: it decides what every day looks like
   var mac: UInt64 { if let m = (Settings.get("mac") as? String).flatMap({ UInt64($0, radix: 16) }) { return m }; let m = UInt64.random(in: 1...UInt64.max); Settings.set("mac", String(m, radix: 16)); return m }
@@ -114,7 +114,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     m.addItem(.separator())
     group("Font", faces.indices.map { n in let i = row(faces[n].name, #selector(setFont(_:)), n == fontIndex, tag: n); i.attributedTitle = NSAttributedString(string: faces[n].name, attributes: [.font: App.menuFonts[n]]); return i })
     group("Quotes and facts", Words.allCases.enumerated().map { n, w in row([Words.quotes: "Quotes", .facts: "Facts", .both: "Both", .none: "None"][w]!, #selector(setWords(_:)), w == chosen, tag: n) })
-    group("Show on wallpaper", App.parts.enumerated().map { n, p in row(p.title, #selector(togglePart(_:)), visible(p.key), tag: n) })
+    let parts = App.parts.map { visible($0.key) }, text = chosen != .none
+    group("Show on wallpaper", [row("Full, with everything", #selector(showFull), text && !parts.contains(false)), row("Clean, without text", #selector(showClean), !text && !parts.contains(true)), .separator()] + App.parts.enumerated().map { n, p in row(p.title, #selector(togglePart(_:)), parts[n], tag: n) })
     group("Light or dark", ["Follow the Mac", "Always light", "Always dark"].enumerated().map { n, t in row(t, #selector(setStyle(_:)), style == n, tag: n) })
     m.addItem(.separator()); add("Restore my own wallpaper", #selector(restore), enabled: Spaces.anythingToRestore())
     m.addItem(.separator()); add("Open at login", #selector(login), SMAppService.mainApp.status == .enabled); add("Check for updates", #selector(toggleUpdates), Updates.on)
@@ -126,6 +127,9 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   @objc func setFont(_ i: NSMenuItem) { Settings.set("font", faces[i.tag].name); refresh() }
   @objc func setWords(_ i: NSMenuItem) { chosen = Words.allCases[i.tag]; refresh() }
   @objc func togglePart(_ i: NSMenuItem) { let k = App.parts[i.tag].key; Settings.set(k, !visible(k)); refresh() }
+  /// both at once: all parts and the text. Full brings back the kind of text that was used last
+  @objc func showFull() { for p in App.parts { Settings.set(p.key, true) }; if chosen == .none { chosen = (Settings.get("lastWords") as? String).flatMap(Words.init) ?? .quotes }; refresh() }
+  @objc func showClean() { for p in App.parts { Settings.set(p.key, false) }; chosen = .none; refresh() }
   @objc func setStyle(_ i: NSMenuItem) { style = i.tag; refresh() }
   @objc func toggleUpdates() { Updates.on.toggle(); if Updates.on { updates.checkIfDue() } }
   @objc func login() { let s = SMAppService.mainApp
@@ -187,6 +191,11 @@ if CommandLine.arguments.contains("--day-test") { dry = (false, []); _ = NSAppli
   let menu = NSMenuItem(); for n in faces.indices { menu.tag = n; t.setFont(menu); say("font \(faces[n].name)", t.look.font == n) }; expect("last font", "2027-01-01")
   for (n, p) in App.parts.enumerated() { menu.tag = n; let was = t.look; t.togglePart(menu); say("\(p.title) off", t.look != was); t.togglePart(menu); say("\(p.title) on", t.look == was) }
   for n in Words.allCases.indices { menu.tag = n; t.setWords(menu); say("text: \(Words.allCases[n])", t.look.words == Words.allCases[n]) }; expect("without text", "2027-01-01")
+  func ticks() -> [String] { let m = NSMenu(); t.menuNeedsUpdate(m); return m.item(withTitle: "Show on wallpaper")!.submenu!.items.filter { $0.state == .on }.map(\.title) }
+  t.chosen = .facts; t.showClean(); expect("clean", "2027-01-01"); say("clean hides everything", !t.look.day && !t.look.date && !t.look.count && t.look.words == .none && ticks() == ["Clean, without text"])
+  t.showClean(); t.showFull(); expect("full", "2027-01-01"); say("full shows everything, with the text used before", t.look.day && t.look.date && t.look.count && t.look.words == .facts && ticks().count == 4 && ticks()[0] == "Full, with everything")
+  menu.tag = 0; t.togglePart(menu); say("one part off: neither full nor clean", ticks() == ["Date", "Day count and days to go"]); t.togglePart(menu)
+  Settings.set("words", nil); Settings.set("lastWords", nil); t.showClean(); t.showFull(); say("full gives quotes by default", t.look.words == .quotes)
   Settings.set("words", nil); Settings.set("showQuote", false); App.modernize(); say("a hidden quote from version 3 stays hidden", t.look.words == .none); say("a look survives its file name", Look(t.look.name) == t.look)
   let items = NSMenu(); t.menuNeedsUpdate(items); let titles = items.items.map { $0.isSeparatorItem ? "-" : $0.title }; say("menu: "+titles.joined(separator: " | "), titles.contains("Shuffle today's wallpaper") && !titles.contains { $0.contains("year") })
   t.another(); expect("shuffle today", "2027-01-01"); say("only today changed, the year stays", t.look.again == 1 && t.mac == mac)

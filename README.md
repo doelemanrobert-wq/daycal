@@ -11,7 +11,7 @@
 - **Not your taste today?** Choose **Shuffle today's wallpaper**, as often as you like. **Previous wallpaper** takes you one step back
 - **Eight fonts:** Helvetica Neue, Questrial, Plus Jakarta Sans, Montserrat, Ubuntu, Lora, Merriweather and Poiret One
 - **Quotes, facts, both or none.** Every fact was [checked against a source](engine/facts-sources.md)
-- **Show or hide** the day, the date and the day count. Without any text, the drawing fills the whole screen
+- **Show or hide** the day, the date and the day count. Choose **Clean** to hide all text at once, so the drawing fills the whole screen, or **Full** to show everything
 - Has a light and a dark version of every day, and follows the Mac's appearance
 - Fits the shape of every connected screen, from MacBook to 32:9 ultrawide, and updates all open Spaces
 - Remembers your own wallpaper and can put it back, from the menu or when you quit
