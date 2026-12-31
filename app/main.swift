@@ -17,7 +17,7 @@ enum Settings { static var memory: [String: Any] = [:]
   static func set(_ k: String, _ v: Any?) { if dry != nil { memory[k] = v } else { UserDefaults.standard.set(v, forKey: k) } } }
 
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
-  let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength), updates = Updates()
+  let item = NSStatusBar.system.statusItem(withLength: dry == nil ? NSStatusItem.squareLength : 0), updates = Updates()
   var timer: Timer?, watch: NSKeyValueObservation?, problem: String?
   /// 0 follows the Mac, 1 always light, 2 always dark
   var style: Int { get { Settings.get("style") as? Int ?? 0 } set { Settings.set("style", newValue) } }
@@ -110,13 +110,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     if let p = problem { add("Could not set the wallpaper: \(p)", nil) } else if !Painter.exists(now()) { add("No wallpaper for this year", nil) }
     if let v = Updates.newer { m.addItem(row("Download DayCal \(v)…", #selector(Updates.open), target: updates)) }
     m.addItem(.separator()); add("Change wallpaper every day", #selector(toggle), on)
-    add("New wallpaper for today", #selector(another), enabled: on && Painter.exists(now())); add("Previous wallpaper", #selector(previous), enabled: on && again > 0)
+    add("Shuffle today's wallpaper", #selector(another), enabled: on && Painter.exists(now())); add("Previous wallpaper", #selector(previous), enabled: on && again > 0)
     m.addItem(.separator())
     group("Font", faces.indices.map { n in let i = row(faces[n].name, #selector(setFont(_:)), n == fontIndex, tag: n); i.attributedTitle = NSAttributedString(string: faces[n].name, attributes: [.font: App.menuFonts[n]]); return i })
     group("Quotes and facts", Words.allCases.enumerated().map { n, w in row([Words.quotes: "Quotes", .facts: "Facts", .both: "Both", .none: "None"][w]!, #selector(setWords(_:)), w == chosen, tag: n) })
     group("Show on wallpaper", App.parts.enumerated().map { n, p in row(p.title, #selector(togglePart(_:)), visible(p.key), tag: n) })
     group("Light or dark", ["Follow the Mac", "Always light", "Always dark"].enumerated().map { n, t in row(t, #selector(setStyle(_:)), style == n, tag: n) })
-    m.addItem(.separator()); add("Shuffle my year…", #selector(shuffle)); add("Restore my own wallpaper", #selector(restore), enabled: Spaces.anythingToRestore())
+    m.addItem(.separator()); add("Restore my own wallpaper", #selector(restore), enabled: Spaces.anythingToRestore())
     m.addItem(.separator()); add("Open at login", #selector(login), SMAppService.mainApp.status == .enabled); add("Check for updates", #selector(toggleUpdates), Updates.on)
     let q = NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"); m.addItem(q) }
   static let parts = [(title: "Day", key: "showDay"), (title: "Date", key: "showDate"), (title: "Day count and days to go", key: "showCount")]
@@ -128,17 +128,14 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   @objc func togglePart(_ i: NSMenuItem) { let k = App.parts[i.tag].key; Settings.set(k, !visible(k)); refresh() }
   @objc func setStyle(_ i: NSMenuItem) { style = i.tag; refresh() }
   @objc func toggleUpdates() { Updates.on.toggle(); if Updates.on { updates.checkIfDue() } }
-  @objc func shuffle() { NSApp.activate(); let a = NSAlert(); a.messageText = "Shuffle your whole year?"; a.informativeText = "Every day gets a different wallpaper. You cannot go back to the year you have now."
-    a.addButton(withTitle: "Shuffle"); a.addButton(withTitle: "Cancel"); if a.runModal() == .alertFirstButtonReturn { reshuffle() } }
-  func reshuffle() { Settings.set("mac", nil); Settings.set("again", nil); refresh() }
   @objc func login() { let s = SMAppService.mainApp
     do { if s.status == .enabled { try s.unregister() } else { try s.register(); if s.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() } } }
     catch { NSApp.activate(); let a = NSAlert(); a.messageText = "Could not change Open at login"; a.informativeText = "Move the app to your Applications folder and try again. (\(error.localizedDescription))"; a.runModal() } }
 }
 
-// --paint <yyyy-mm-dd> <width> <height> <look>: the drawing helper
-if CommandLine.arguments.count == 6, CommandLine.arguments[1] == "--paint", let w = Int(CommandLine.arguments[3]), let h = Int(CommandLine.arguments[4]), let l = Look(CommandLine.arguments[5]) {
-  exit(Painter.paint(CommandLine.arguments[2], Shape(w: w, h: h), l) != nil ? 0 : 1) }
+// --paint <yyyy-mm-dd> <width> <height> <look>: the drawing helper. It always stops here, so it can never become a second app
+if CommandLine.arguments.dropFirst().first == "--paint" { let a = CommandLine.arguments
+  guard a.count == 6, let w = Int(a[3]), let h = Int(a[4]), let l = Look(a[5]) else { exit(1) }; exit(Painter.paint(a[2], Shape(w: w, h: h), l) != nil ? 0 : 1) }
 // --spaces-test <settings copy> <image A> <image B>: tries the all-Spaces change for two displays on a copy, changes nothing
 if let i = CommandLine.arguments.firstIndex(of: "--spaces-test") { let a = CommandLine.arguments
   let root = Spaces.load(URL(fileURLWithPath: a[i+1]))!, u = URL(fileURLWithPath: a[i+2]), v = URL(fileURLWithPath: a[i+3]), all = root["Spaces"] as! [String: Any], old = all.keys.sorted()
@@ -173,6 +170,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--draw") { let k = CommandLine.
     print(u?.lastPathComponent ?? "FAILED", Spaces.isOurs(u), String(format: "%.2f s", Date().timeIntervalSince(t))) } } }; Painter.tidy(); exit(0) }
 // --day-test: plays a few days with a simulated clock, without touching the desktop or the preferences
 if CommandLine.arguments.contains("--day-test") { dry = (false, []); _ = NSApplication.shared
+  var finished = false; let stopped = NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: nil) { _ in if !finished { print("STOPPED: something quit the test before it was done"); exit(2) } }; _ = stopped
   func at(_ m: Int, _ d: Int, _ h: Int, _ min: Int = 0, _ y: Int? = nil) { let t = cal.date(from: DateComponents(year: y ?? (m == 12 ? 2026 : 2027), month: m, day: d, hour: h, minute: min))!; now = { t } }
   func wake(_ n: Notification.Name) { NSWorkspace.shared.notificationCenter.post(name: n, object: nil) }
   var fails = 0
@@ -182,21 +180,21 @@ if CommandLine.arguments.contains("--day-test") { dry = (false, []); _ = NSAppli
   t.toggle(); expect("switch turned on", "2026-12-30")
   at(12, 31, 9, 43); wake(NSWorkspace.didWakeNotification); expect("asleep at midnight, Mac wakes at 09:43", "2026-12-31"); let first = t.shown, mac = t.mac
   func say(_ what: String, _ ok: Bool) { if !ok { fails += 1 }; print(ok ? "ok  " : "FAIL", what) }
-  t.another(); expect("new wallpaper for today", "2026-12-31"); say("it is another one", t.shown != first && t.look.again == 1); t.another(); t.another(); expect("two quick clicks", "2026-12-31"); say("both count", t.look.again == 3)
+  t.another(); expect("shuffle today's wallpaper", "2026-12-31"); say("it is another one", t.shown != first && t.look.again == 1); t.another(); t.another(); expect("two quick clicks", "2026-12-31"); say("both count", t.look.again == 3)
   t.previous(); t.previous(); t.previous(); expect("previous wallpaper, three times", "2026-12-31"); say("back at the first one", t.shown == first); t.previous(); say("not further than the first one", t.look.again == 0)
-  t.another(); expect("new wallpaper again", "2026-12-31"); let kept = App(); say("remembered after a restart", kept.look == t.look)
+  t.another(); expect("shuffle again", "2026-12-31"); let kept = App(); say("remembered after a restart", kept.look == t.look)
   at(1, 1, 8); wake(NSWorkspace.screensDidWakeNotification); expect("next day, only the screen wakes", "2027-01-01"); say("the new day starts normally", t.look.again == 0 && t.mac == mac)
   let menu = NSMenuItem(); for n in faces.indices { menu.tag = n; t.setFont(menu); say("font \(faces[n].name)", t.look.font == n) }; expect("last font", "2027-01-01")
   for (n, p) in App.parts.enumerated() { menu.tag = n; let was = t.look; t.togglePart(menu); say("\(p.title) off", t.look != was); t.togglePart(menu); say("\(p.title) on", t.look == was) }
   for n in Words.allCases.indices { menu.tag = n; t.setWords(menu); say("text: \(Words.allCases[n])", t.look.words == Words.allCases[n]) }; expect("without text", "2027-01-01")
   Settings.set("words", nil); Settings.set("showQuote", false); App.modernize(); say("a hidden quote from version 3 stays hidden", t.look.words == .none); say("a look survives its file name", Look(t.look.name) == t.look)
-  t.reshuffle(); expect("shuffled year", "2027-01-01"); say("another number", t.mac != mac)
-  let items = NSMenu(); t.menuNeedsUpdate(items); say("menu: "+items.items.map { $0.isSeparatorItem ? "-" : $0.title }.joined(separator: " | "), items.items.count > 15)
+  let items = NSMenu(); t.menuNeedsUpdate(items); let titles = items.items.map { $0.isSeparatorItem ? "-" : $0.title }; say("menu: "+titles.joined(separator: " | "), titles.contains("Shuffle today's wallpaper") && !titles.contains { $0.contains("year") })
+  t.another(); expect("shuffle today", "2027-01-01"); say("only today changed, the year stays", t.look.again == 1 && t.mac == mac)
   at(1, 2, 0); NotificationCenter.default.post(name: .NSCalendarDayChanged, object: nil); expect("awake at midnight", "2027-01-02")
   at(12, 31, 12, 0, 2027); wake(NSWorkspace.didWakeNotification); expect("last day of 2027", "2027-12-31"); at(1, 1, 0, 0, 2028); NotificationCenter.default.post(name: .NSCalendarDayChanged, object: nil); expect("into 2028", "2028-01-01")
   at(2, 29, 8, 0, 2028); wake(NSWorkspace.didWakeNotification); expect("leap day", "2028-02-29"); at(7, 4, 8, 0, 2041); wake(NSWorkspace.didWakeNotification); expect("some day in 2041", "2041-07-04")
   t.toggle(); expect("switch turned off", nil); menu.tag = 3; t.setFont(menu); expect("choosing a font with the switch off", nil); at(1, 3, 9); wake(NSWorkspace.didWakeNotification); expect("next day with the switch off", nil)
-  print("memory in use after drawing: \(memoryMB()) MB"); print(fails == 0 ? "day change works" : "\(fails) failed"); exit(fails == 0 ? 0 : 1) }
+  print("memory in use after drawing: \(memoryMB()) MB"); finished = true; print(fails == 0 ? "day change works" : "\(fails) failed"); exit(fails == 0 ? 0 : 1) }
 // --selftest <folder>: checks every date and draws some days for several screens into a folder, without touching the desktop
 if let i = CommandLine.arguments.firstIndex(of: "--selftest") { let out = URL(fileURLWithPath: CommandLine.arguments[i+1])
   var bad = 0, n = 0, d = cal.date(from: DateComponents(year: 2026, month: 1, day: 1))!
@@ -222,6 +220,9 @@ if let i = CommandLine.arguments.firstIndex(of: "--takeover-test") { let r = URL
   let copied = read(b) == "mine"; try! Data("newer".utf8).write(to: b.appendingPathComponent(n)); Spaces.takeOver(from: a, to: b); let kept = read(b) == "newer" && read(a) == "mine"
   let known = [Spaces.oldFolder, Spaces.folder].allSatisfy { Spaces.isOurs($0.appendingPathComponent("Drawn/x.heic")) }
   print("copied: \(copied); newer list kept: \(kept); drawings of both versions recognised: \(known); old settings readable: \(UserDefaults(suiteName: Spaces.oldID)?.object(forKey: "enabled") != nil)"); exit(copied && kept && known ? 0 : 1) }
+// only one DayCal at a time: the one that is already running stays
+let me = NSRunningApplication.current
+if !CommandLine.arguments.contains("--which"), NSRunningApplication.runningApplications(withBundleIdentifier: "local.daisy.daycal").contains(where: { $0.processIdentifier != me.processIdentifier && !$0.isTerminated && $0.bundleURL != nil }) { print("DayCal is already running"); exit(0) }
 NSApplication.shared.setActivationPolicy(.accessory)
 let app = NSApplication.shared, delegate = App(); app.delegate = delegate; app.setActivationPolicy(.accessory)
 if CommandLine.arguments.contains("--which") { print("Mac is in \(delegate.night ? "dark" : "light") mode; today: \(Painter.key(Date())), known: \(Painter.exists(Date()))"); for s in NSScreen.screens { print("screen \(s.localizedName), \(s.shape)") }; exit(0) }

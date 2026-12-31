@@ -8,7 +8,7 @@
 ## What it does
 
 - **Your own year:** DayCal combines scenes, patterns, colors and layouts at random on your Mac. Special days, such as Easter, King's Day and the first day of spring, stay on the right date
-- **Not your taste today?** Choose **New wallpaper for today**, as often as you like, or **Shuffle my year** for a completely new set
+- **Not your taste today?** Choose **Shuffle today's wallpaper**, as often as you like. **Previous wallpaper** takes you one step back
 - **Eight fonts:** Helvetica Neue, Questrial, Plus Jakarta Sans, Montserrat, Ubuntu, Lora, Merriweather and Poiret One
 - **Quotes, facts, both or none.** Every fact was [checked against a source](engine/facts-sources.md)
 - **Show or hide** the day, the date and the day count
