@@ -24,7 +24,9 @@ let patterns: [String: Pattern] = [
     inside(box(0, 0, F(n)*s, F(m)*s)) { let w = s*0.42; at(F(n)*s/2, F(m)*s/2, turn: -45) { for k in -14...14 { var x = -s*9+F(g.i(5))*s*0.3, q = g.i(4); while x < s*9 { let l = s*(0.9+F(g.i(4))*0.5); line([(x, F(k)*w*1.32), (x+l, F(k)*w*1.32)], w, cs[q % 4], round: true); x += l+w*1.42; q += 1+g.i(2) } } } } },
   "domes": Pattern(quotes: "ring", sizes: [216, 180, 270]) { n, m, s, g in let odd = (g.i(n), g.i(m))
     cells(n, m, s) { i, j, x, y in let up = i % 2 == 0, h = [A, B, D][(i+j) % 3], cy = up ? y+s*0.75 : y+s*0.25; let e = (i, j) == odd
-      fill(pie(x+s/2, cy, s/2, up ? 180 : 0, up ? 360 : 180), e ? C : h); fill(pie(x+s/2, cy, s/4, up ? 180 : 0, up ? 360 : 180), e ? D : G) } },
+      let q = CGMutablePath(), o = CGPoint(x: x+s/2, y: cy), a0: F = up ? .pi : 0   // a half ring in one piece, so no line shows along its flat side
+      q.addArc(center: o, radius: s/2, startAngle: a0, endAngle: a0 + .pi, clockwise: false); q.addArc(center: o, radius: s/4, startAngle: a0 + .pi, endAngle: a0, clockwise: true); q.closeSubpath()
+      if e { fill(pie(o.x, cy, s/4, up ? 180 : 0, up ? 360 : 180), D) }; fill(q, e ? C : h) } },
   "phases": Pattern(quotes: "phases", sizes: [216, 180]) { n, m, s, g in let odd = (g.i(n), g.i(m)), st = g.i(4)
     cells(n, m, s) { i, j, x, y in let r = s*0.38, cx = x+s/2, cy = y+s/2, k = (i+j+st) % 5; let h = (i, j) == odd ? C : A; fill(circ(cx, cy, r), k == 4 ? D : k == 3 ? B : h)
       inside(circ(cx, cy, r)) { switch k { case 0: break; case 1: fill(circ(cx-r*0.75, cy, r*1.05), B); case 2: fill(box(cx-r, cy-r, r, 2*r), B); case 3: fill(circ(cx+r*0.75, cy, r*1.05), h); default: break } } } },
