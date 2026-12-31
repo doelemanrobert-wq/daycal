@@ -6,6 +6,7 @@ struct RNG { var s: UInt64
   mutating func next() -> UInt64 { s ^= s << 13; s ^= s >> 7; s ^= s << 17; return s }
   mutating func i(_ n: Int) -> Int { Int((next() >> 7) % UInt64(max(1, n))) }   // with nothing to choose it gives 0 instead of failing
   mutating func u() -> F { F(next() >> 7 & 0xFFFFF)/F(0x100000) }
+  mutating func f(_ a: F, _ b: F) -> F { a+(b-a)*u() }
   mutating func pick<T>(_ a: [T]) -> T { a[i(a.count)] } }
 var W: F = 2560, H: F = 1080, c: CGContext! = nil
 func col(_ h: Int, _ a: F = 1) -> CGColor { CGColor(srgbRed: F(h >> 16 & 255)/255, green: F(h >> 8 & 255)/255, blue: F(h & 255)/255, alpha: a) }

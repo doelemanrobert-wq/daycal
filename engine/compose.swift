@@ -113,5 +113,6 @@ func undated(_ t: Day, _ g0: RNG, top: (F) -> Void, quote: (F, F) -> Void) -> CG
     if !words && !foot { let rows = max(1, Int((H/s0).rounded())), s = H/F(rows), n = Int((W/s).rounded(.up)); at((W-F(n)*s)/2, 0) { p.draw(n, rows, s, &g) } }   // nothing to read: the pattern fills the screen
     else if t.layout % 2 == 1 { let s: F = s0 >= 360 ? 360 : s0 >= 200 ? 216 : 180, rows = max(1, Int((H-430)/s)), n = Int((W/s).rounded(.up)), h = F(rows)*s, y = (H-h)/2+8; at((W-F(n)*s)/2, y) { inside(box(0, 0, F(n)*s, h)) { p.draw(n, rows, s, &g) } } }   // a wide band through the middle
     else { let rows = max(1, Int((H/s0).rounded())), s = H/F(rows), n = Int((W-760)/s), w = F(n)*s; at(t.flip ? 0 : W-w, 0) { inside(box(0, 0, w, H)) { p.draw(n, rows, s, &g) } }; let x = t.flip ? w+90 : M; top(x); quote(x, H-72); return c.makeImage()! } }
+  else if !words && !foot && !showDate { full(t.scene, &g) }   // nothing to read: the subject becomes a full-screen scene
   else { let f = figures[t.scene]!, k: F = (t.kind == .large ? 1.0 : 0.74)*(H > 1200 ? 1.2 : 1); if t.kind == .large && f.ground { at(W/2, H-436*k, k) { f.draw(&g) } } else { at(W/2, H/2, min(k, 0.9*H/1080)) { f.draw(&g) } } }
   top(M); quote(M, H-72); return c.makeImage()! }

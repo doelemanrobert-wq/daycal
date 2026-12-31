@@ -22,7 +22,7 @@ enum Painter {
   /// 5K wide for ultrawide screens, 4K wide for all others, always in the screen's own proportions
   static func shape(_ size: CGSize) -> Shape { let r = max(1.25, min(3.6, size.width/size.height)), w = r > 2 ? 5120 : 3840; return Shape(w: w, h: Int((CGFloat(w)/r/2).rounded())*2) }
   static func file(_ k: String, _ s: Shape, _ l: Look) -> URL { folder.appendingPathComponent("\(k)-\(l.name)-\(s.w)x\(s.h)-v\(version).heic") }
-  static let version = 5   // raise when a design changes, so older drawings are not reused
+  static let version = 6   // raise when a design changes, so older drawings are not reused
   /// Draws what is missing; call on `queue`. Drawing needs a lot of memory for a moment, so a helper (this same program,
   /// started with --paint) does it and quits. All that memory then goes back to the system.
   static func draw(_ k: String, _ s: Shape, _ l: Look) -> URL? { let u = file(k, s, l); if FileManager.default.fileExists(atPath: u.path) { return u }
