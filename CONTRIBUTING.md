@@ -7,9 +7,11 @@ Ideas, bug reports, new quotes, new scenes and ports are all welcome.
 
 ## Good to know
 
-- **Style:** Swiss posters and Bauhaus. One clear idea per wallpaper, few colors, lots of space. Weekday, day, month and year always stay readable.
+- **Style:** flat Bauhaus shapes and Swiss posters. One clear idea per wallpaper, few colors, lots of space, hardly any shadow. The date and the image should carry about equal weight.
 - **Quotes** must be your own. No quotes from other people, books or songs.
-- **Do not change existing days by accident.** Every design depends on a fixed series of random numbers. If a change alters days that already exist, say so in the pull request.
+- **Facts** need a reliable source. Add it to `engine/facts-sources.md`, use your own words, and leave out facts that can go out of date.
+- **No network code.** Only the version check in `app/Updates.swift` goes online, and the build fails if anything else tries to.
+- **Do not change everyone's year by accident.** Each year depends on a fixed series of random numbers. If a change gives people different wallpapers, say so in the pull request.
 - Raise `Painter.version` in `app/Painter.swift` when a design changes.
 - Run the tests from the README, and look at your change in light and dark and on more than one screen shape.
 

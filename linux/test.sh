@@ -101,7 +101,7 @@ for i in 1 2 3 4 5 6; do dc toggle & done; wait; is "six clicks at once" "$(jq -
 else
 echo "--- install and uninstall"
 unset DAYCAL_DRAW
-cp "$here/../engine/quotes.txt" "$box/q"; echo '{"bar":1}' >"$HOME/.config/omarchy/shell.json"
+cp "$here/texts/quotes.txt" "$box/q"; echo '{"bar":1}' >"$HOME/.config/omarchy/shell.json"
 switch day nohook; echo again >"$HOME/Pictures/my own.jpg"; omarchy-theme-bg-set "$HOME/Pictures/my own.jpg"
 list() { (cd "$HOME" && find . -type f ! -name calls -o -type l | sort | while read -r f; do echo "$f $(readlink "$f" || md5sum <"$f")"; done); }
 list >"$box/1"
@@ -114,7 +114,7 @@ rm "$(bg)"; "$t/daycal" theme; "$here/install.sh" >"$box/log" 2>&1; is "installi
 bash "$HOME/.config/omarchy/hooks/theme-set.d/20-daycal" day; is "theme hook runs" "$?" 0
 "$here/uninstall.sh" >"$box/log" 2>&1; is "uninstall runs" "$?" 0
 list >"$box/2"; is "every file is as it was before" "$(diff "$box/1" "$box/2")" ""
-is "shared texts untouched" "$(cmp "$here/../engine/quotes.txt" "$box/q" && echo same)" same
+is "shared texts untouched" "$(cmp "$here/texts/quotes.txt" "$box/q" && echo same)" same
 is "asked Omarchy to add and remove the bar item" "$(grep -cE '^omarchy (bar put|plugin disable) daycal.wallpaper$' "$HOME/calls")" 3
 fi
 if ((fails)); then echo "$1: $fails failed"; cat "$box/log" 2>/dev/null; exit 1; fi; echo "$1: all good"

@@ -1,41 +1,26 @@
-let cream: Duo = (0xFFFAF0, 0xF1E2C8)
-let palettes: [Pal] = [
- Pal(name:"cobalt",bg:(0x1D3FB8,0x3A66EE),ink:0xFBF1DF,a:(0xFF5426,0xFFA63F),b:(0xFFC9D2,0xF58CA6),c:(0x8FD3FF,0x4FA3F0),n:cream,d:0x101C5C,shade:0x0B1450,light:false),
- Pal(name:"paper",bg:(0xF6EBD6,0xEFD9B8),ink:0x1B1A1C,a:(0xF0402B,0xC92A22),b:(0xFFC22E,0xF59A1B),c:(0x2E55B8,0x12235F),n:(0xFFFDF8,0xF6E6CC),d:0x1B1A1C,shade:0x8A5230,light:true),
- Pal(name:"forest",bg:(0x0C3A2D,0x1E7A5A),ink:0xFBF1DF,a:(0xF98DA0,0xE85C7E),b:(0xFFDA5E,0xFB9F1E),c:(0xBFE8C9,0x7CC49A),n:cream,d:0x06231B,shade:0x03140F,light:false),
- Pal(name:"vermilion",bg:(0xAE2A14,0xD4452A),ink:0xFFF3E2,a:(0xFFD9A8,0xF6AE6A),b:(0x3B2350,0x1A0E2B),c:(0xFFA899,0xF77F72),n:cream,d:0x3A0C0A,shade:0x3A0804,light:false),
- Pal(name:"blush",bg:(0xF9D5D0,0xF2AFAF),ink:0x3A0F24,a:(0xE0304A,0xA3142E),b:(0x2F4B9C,0x1B2C66),c:(0xFFC25A,0xF39A2B),n:(0xFFF6EA,0xFBE3CF),d:0x3A0F24,shade:0x9A3F5A,light:true),
- Pal(name:"butter",bg:(0xFFE08A,0xFFC44D),ink:0x2A1B0A,a:(0xEE4E2F,0xBE2C1E),b:(0x1F7F88,0x0F454E),c:(0xF7A5B4,0xEC7490),n:(0xFFFBEF,0xFFE9BE),d:0x2A1B0A,shade:0xA8620E,light:true),
- Pal(name:"night",bg:(0x0B1026,0x1C2A5E),ink:0xF3EEDF,a:(0xF9D66B,0xF0A53A),b:(0x7C8AFF,0x3A45C8),c:(0xFF8FA3,0xE0567A),n:cream,d:0x050817,shade:0x02040E,light:false),
- Pal(name:"sky",bg:(0xC4E3F6,0x8CC1EA),ink:0x10244A,a:(0xFF6B3D,0xE8431F),b:(0x2C5FC9,0x173A8A),c:(0xFFD75F,0xFBAA24),n:(0xFFFFFF,0xE2F0FA),d:0x17336B,shade:0x2F689E,light:true),
- Pal(name:"mint",bg:(0xCDEBDD,0x9AD4BE),ink:0x0E3B34,a:(0xFF7A59,0xE4492F),b:(0x1B7A6C,0x0A3F38),c:(0xFFE08A,0xF9B93F),n:(0xFFFFFF,0xE3F4EC),d:0x0E3B34,shade:0x2D7A64,light:true),
- Pal(name:"aubergine",bg:(0x3A1240,0x6A2468),ink:0xFCE9E0,a:(0xFF9B54,0xF2603A),b:(0xF7B8D8,0xD9719F),c:(0x8BD0C4,0x3E9C93),n:cream,d:0x1F0724,shade:0x14031A,light:false),
- Pal(name:"terracotta",bg:(0xEDA67F,0xDA7F59),ink:0x260D08,a:(0xFBEBD3,0xF2CDA2),b:(0x28506A,0x10222E),c:(0xFFCB66,0xF2A02E),n:cream,d:0x2A100A,shade:0x6A2410,light:true),
- Pal(name:"lilac",bg:(0xDCD2F5,0xB9A8EA),ink:0x241546,a:(0xFF6F4E,0xE6422E),b:(0x5B3CC4,0x2C1876),c:(0xFFE27A,0xFBBE3C),n:(0xFFFFFF,0xEEE8FB),d:0x241546,shade:0x5A44A6,light:true),
- Pal(name:"stone",bg:(0xE6E4DE,0xCBC8BF),ink:0x1A1A1A,a:(0xFF6426,0xE23C0C),b:(0x3A3A3D,0x141415),c:(0xA9B7B0,0x7E9088),n:(0xFFFFFF,0xE9E6DE),d:0x1A1A1A,shade:0x5E5A50,light:true),
- Pal(name:"olive",bg:(0x4A5020,0x71762F),ink:0xFBF3D6,a:(0xF6C545,0xE79A1E),b:(0xF08A5D,0xD1532F),c:(0xE9EBC0,0xC2C784),n:cream,d:0x23260B,shade:0x1C1F08,light:false),
- Pal(name:"petrol",bg:(0x07414D,0x0F6E7C),ink:0xFDF0DC,a:(0xFF8552,0xEE4E2D),b:(0xFFD37A,0xF7A93B),c:(0xA6E1DC,0x5CB8B4),n:cream,d:0x03232B,shade:0x021A20,light:false),
- Pal(name:"ice",bg:(0xEAF2F8,0xC4D9EA),ink:0x12263F,a:(0x2E6BFF,0x1740C4),b:(0xFF6A52,0xDE3B2B),c:(0xFFD25E,0xF6AC2C),n:(0xFFFFFF,0xE4EEF7),d:0x12263F,shade:0x4C7BA5,light:true),
- Pal(name:"burgundy",bg:(0x4A0E1F,0x861F38),ink:0xFCE8D9,a:(0xF7A6A0,0xE46A70),b:(0xF7CB6B,0xE0912C),c:(0xF9E3CC,0xE9B894),n:cream,d:0x26050F,shade:0x1D030B,light:false),
- Pal(name:"peach",bg:(0xFFDCC0,0xFFB48C),ink:0x3B1420,a:(0xE6395F,0xB3193F),b:(0x4A4DB5,0x23246B),c:(0xFFC94F,0xF89F22),n:(0xFFFBF3,0xFFEBD2),d:0x3B1420,shade:0xA84E2A,light:true),
- Pal(name:"graphite",bg:(0x17181B,0x34373D),ink:0xF4F1EA,a:(0xFF6A2E,0xF03A10),b:(0xE9E6DE,0xBDB9AE),c:(0x8D95A0,0x545B66),n:(0xF7F4ED,0xD6D2C7),d:0x08090A,shade:0x000000,light:false),
- Pal(name:"meadow",bg:(0xC3E08C,0x8FC663),ink:0x10321F,a:(0xF4475C,0xCB2341),b:(0x1D7449,0x0B3B25),c:(0xFFE98A,0xFFC93C),n:(0xFFFFFF,0xF0F6DC),d:0x10321F,shade:0x37702C,light:true),
- Pal(name:"ultraviolet",bg:(0x2B1B8F,0x5A3BE0),ink:0xFFF2E2,a:(0xFF7BB0,0xF0407F),b:(0xFFD84F,0xFFA62E),c:(0x9CC8FF,0x5B8FF5),n:cream,d:0x140B4D,shade:0x0D0740,light:false),
- Pal(name:"dusk",bg:(0xF9CDA6,0xEE9A94),ink:0x2B1030,a:(0x6B3399,0x341257),b:(0xFFEBAE,0xFFC857),c:(0xDD3B60,0xA11C45),n:(0xFFF8EC,0xFFE3CB),d:0x2B1030,shade:0x8A3650,light:true),
- Pal(name:"rust",bg:(0x2A1410,0x6B2A18),ink:0xFBE8D2,a:(0xFF8A3C,0xF05A1E),b:(0xF2C9A0,0xD99A66),c:(0x6FBBB2,0x2F7470),n:cream,d:0x140806,shade:0x120705,light:false),
- Pal(name:"snow",bg:(0xF7F5F0,0xDCE2EA),ink:0x14302B,a:(0xD92F35,0xA81C28),b:(0x1E6B50,0x0E4434),c:(0xF5C34B,0xE0992A),n:(0xFFFFFF,0xECEFF3),d:0x14302B,shade:0x6C829C,light:true)]
-let pal = Dictionary(uniqueKeysWithValues: palettes.map { ($0.name, $0) })
-let seasons: [[String]] = """
-cobalt ice graphite night petrol lilac snow stone paper
-blush burgundy ice aubergine cobalt paper peach stone night
-mint paper sky butter forest lilac meadow cobalt peach
-meadow blush sky mint butter lilac ultraviolet paper vermilion
-sky meadow butter peach forest ultraviolet blush cobalt mint
-sky butter petrol peach vermilion mint cobalt ultraviolet dusk
-butter cobalt vermilion sky dusk petrol peach ultraviolet meadow
-terracotta dusk butter petrol cobalt olive vermilion sky peach
-forest terracotta olive paper burgundy butter petrol dusk stone
-olive vermilion rust aubergine terracotta paper burgundy forest graphite
-rust graphite burgundy night stone aubergine olive paper petrol
-night snow forest burgundy ice graphite cobalt vermilion aubergine
-""".split(separator: "\n").map { $0.split(separator: " ").map(String.init) }
+// Flat color sets. Every set has a day and a night ground; at night the shapes keep their hue and stay readable.
+struct Pal { let name: String, bg: Int, night: Int, ink: Int, s: [Int] }   // s: three colors that take turns, then a neutral
+let cream = 0xF1E9DA, coal = 0x1B1A18
+let pals: [Pal] = [
+  Pal(name: "paper",   bg: 0xEFE8DA, night: 0x1A1814, ink: coal,     s: [0xD8352A, 0x1F4FA8, 0xF2B21B, 0xB9B2A2]),
+  Pal(name: "cobalt",  bg: 0x16357F, night: 0x0A1636, ink: cream,    s: [0xEE6B2D, 0xF4B63A, 0xF0A9B4, cream]),
+  Pal(name: "yellow",  bg: 0xF3B61F, night: 0x261B05, ink: coal,     s: [0xD8352A, 0x1F4FA8, 0x1B1A18, cream]),
+  Pal(name: "teal",    bg: 0x0E4A4C, night: 0x072325, ink: cream,    s: [0xF0A9B4, 0xEE6B2D, 0xF4B63A, cream]),
+  Pal(name: "red",     bg: 0xC8352B, night: 0x2C0B0A, ink: 0xF8EFE0, s: [0x1A2A5C, 0xF6BC3C, 0xF3B3BB, cream]),
+  Pal(name: "pink",    bg: 0xF2B8C0, night: 0x2B1219, ink: 0x2A1620, s: [0xC9252B, 0x1F4FA8, 0xF6C445, cream]),
+  Pal(name: "coal",    bg: 0x1C1D20, night: 0x0D0E10, ink: cream,    s: [0xE0412F, 0xF2B21B, 0x3F74DB, cream]),
+  Pal(name: "sky",     bg: 0xBCD7E9, night: 0x0C1B29, ink: 0x14233F, s: [0x1F4FA8, 0xE4472F, 0xF6C445, cream]),
+  Pal(name: "orange",  bg: 0xEE7034, night: 0x2A1006, ink: 0x260E04, s: [0x1B2A63, 0xFFD166, 0xB3261E, cream]),
+  Pal(name: "green",   bg: 0x1D6447, night: 0x082418, ink: cream,    s: [0xF6BC3C, 0xF0A9B4, 0xEE6B2D, cream]),
+  Pal(name: "mint",    bg: 0xBFDFCB, night: 0x0B211A, ink: 0x0F332B, s: [0x1C6B4C, 0xE8562E, 0x1F4FA8, 0xFBF5E9]),
+  Pal(name: "stone",   bg: 0xD3D0C9, night: 0x161719, ink: coal,     s: [0xE8562E, 0x26282C, 0x1F6F6B, 0xF7F3EA]),
+  Pal(name: "violet",  bg: 0x46378F, night: 0x171033, ink: cream,    s: [0xF6BC3C, 0xF0A9B4, 0xEE6B2D, cream]),
+  Pal(name: "clay",    bg: 0xD98C6A, night: 0x27120B, ink: 0x2A1109, s: [0x7A1F1B, 0x1B2A63, 0xF9D27A, 0xF8EEDD])]
+/// more light in the same hue; only when a color is at full light does it move toward white
+func brighter(_ h: Int) -> Int { let r = h >> 16 & 255, g = h >> 8 & 255, b = h & 255, m = max(r, g, b); if m >= 224 { return mix(h, 0xFFFFFF, 0.05) }; let k = 1.05; return min(255, Int(Double(r)*k+1)) << 16 | min(255, Int(Double(g)*k+1)) << 8 | min(255, Int(Double(b)*k+1)) }
+var dark = false
+/// colors in use: ground G, ink K, three colors A B C and a neutral D
+var G = 0, K = 0, A = 0, B = 0, C = 0, D = 0
+func use(_ p: Pal, turn: Int) { G = dark ? p.night : p.bg; K = dark ? 0xEBE3D4 : p.ink
+  var s = p.s.map { h -> Int in guard dark else { return h }; var x = h == coal ? 0x9A9384 : mix(h, p.night, 0.07), n = 0; while contrast(x, p.night) < 2.9 && n < 60 { x = brighter(x); n += 1 }; return x }
+  let o = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [1, 0, 2], [2, 1, 0]][turn % 6]; s = [s[o[0]], s[o[1]], s[o[2]], s[3]]; A = s[0]; B = s[1]; C = s[2]; D = s[3] }

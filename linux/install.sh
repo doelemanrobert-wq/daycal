@@ -22,7 +22,7 @@ trap 'rm -rf "$new"' EXIT
 cp -r "$here/plugin/." "$new/"
 install -m 755 "$here/build/draw" "$new/draw"
 mkdir "$new/texts"
-cp "$here/../engine/quotes.txt" "$here/../engine/specials.txt" "$new/texts/"
+cp "$here/texts/quotes.txt" "$here/texts/specials.txt" "$new/texts/"
 omarchy plugin validate "$new"
 
 mkdir -p "$plugins" "$units" "$hooks" "$state/backup"

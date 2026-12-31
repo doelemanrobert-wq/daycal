@@ -2,7 +2,8 @@
 import AppKit
 struct Figure { let draw: (inout RNG) -> Void; var ground = false; var big = false }   // ground: may stand on the lower edge; big: works as a large image
 func eye(_ x: F, _ y: F, _ r: F, look: F = 0.2) { fill(circ(x, y, r), cream); fill(circ(x+r*look, y, r*0.48), coal) }
-let figures: [String: Figure] = [
+let figures = figures1.merging(figures2) { a, _ in a }
+let figures1: [String: Figure] = [
   "coffee": Figure(draw: { _ in
     arc(330, 104, 104, 0, 360, 58, B); fill(pie(0, 0, 300, 0, 180), A); fill(pie(0, 0, 300, 90, 180), mix(A, coal, 0.24)); fill(box(-400, 300, 800, 38), K)
     arc(0, -118, 62, 90, 270, 36, K); arc(0, -242, 62, 270, 450, 36, K); fill(circ(-100, -372, 66), C) }),
@@ -37,10 +38,10 @@ let figures: [String: Figure] = [
     let t: [F] = [36, 31, 24, 13, 0, 0]; for i in 0..<6 { at(-260+F(i)*140, 290, turn: t[i]) { fill(box(-54, -400, 54, 400), [A, B, D, C][i % 4]) } }
     fill(circ(-405, 215, 75), C); fill(box(-490, 290, 980, 34), K) }),
   "bars": Figure(draw: { g in
-    let top = g.i(2) == 0 ? 5 : 1; for i in 0..<7 { let h: F = i == top ? 620 : 620-F(abs(i-top))*92-F(g.i(2))*36, x = -455+F(i)*130; fill(box(x, 400-h+55, 110, h-55), [A, B, C][i % 3]); fill(pie(x+55, 400-h+55.5, 55, 180, 360), [A, B, C][i % 3]) }
+    let top = g.i(2) == 0 ? 5 : 1; for i in 0..<7 { let h: F = i == top ? 620 : 620-F(abs(i-top))*92-F(g.i(2))*36, x = -455+F(i)*130; fill(CGPath(roundedRect: CGRect(x: x, y: 400-h, width: 110, height: h+20), cornerWidth: 55, cornerHeight: 55, transform: nil), [A, B, C][i % 3]); fill(box(x, 340, 110, 80), [A, B, C][i % 3]) }
     fill(circ(-400+F(top)*130, 400-620-62, 62), D); fill(box(-490, 400, 980, 34), K) }),
   "arches": Figure(draw: { _ in
-    for (i, h) in [A, D, B, C].enumerated() { let r = 430-F(i)*98; fill(pie(0, -20, r, 180, 360), h); fill(box(-r, -21, 2*r, 471), h) }; fill(pie(0, 450, 70, 180, 360), K) }, ground: true, big: true),
+    for (i, h) in [A, D, B, C].enumerated() { let r = 430-F(i)*98; let p = CGMutablePath(); p.move(to: CGPoint(x: -r, y: 450)); p.addLine(to: CGPoint(x: -r, y: -20)); p.addArc(center: CGPoint(x: 0, y: -20), radius: r, startAngle: .pi, endAngle: 2 * .pi, clockwise: false); p.addLine(to: CGPoint(x: r, y: 450)); p.closeSubpath(); fill(p, h) }; fill(pie(0, 450, 70, 180, 360), K) }, ground: true, big: true),
   "hill": Figure(draw: { _ in
     fill(pie(60, 440, 500, 180, 360), A); fill(pie(60, 440, 500, 270, 360), B); fill(circ(60-412, 440-412, 82), C); line([(-352, -130), (-352, -330)], 10, K); fill(poly([(-352, -330), (-352, -230), (-230, -280)]), D) }, ground: true, big: true),
   "eclipse": Figure(draw: { _ in
@@ -76,7 +77,7 @@ let figures: [String: Figure] = [
     line([(-110, -170), (-130, -240)], 28, B); fill(box(-220, -270, 170, 38), K); fill(circ(0, 140, 54), C); for x in [-280, 280] as [F] { fill(circ(x, 140, 26), K) } }),
   "plane": Figure(draw: { _ in
     let t: (F, F) = (450, -330); fill(poly([t, (-150, 70), (-90, 330), (10, 130)]), C); fill(poly([t, (-460, -80), (-150, 70)]), A); fill(poly([t, (10, 130), (230, 270)]), B); fill(poly([(-90, 330), (10, 130), (60, 168)]), D)
-    arc(-330, 330, 90, 20, 330, 10, K) }),
+    for i in 0..<3 { fill(circ(-250-F(i)*85, 340+F(i)*50, 17), K) } }),
   "stairs": Figure(draw: { _ in
     for i in 0..<4 { let y = 290-F(i)*165; fill(box(-460+F(i)*230, y, 230.6, 450-y), [B, A, D, C][i]) }; fill(circ(-115, 125-78, 78), K) }, ground: true, big: true),
   "mountains": Figure(draw: { _ in

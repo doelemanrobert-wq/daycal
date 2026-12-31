@@ -1,5 +1,7 @@
 # DayCal for Linux (Omarchy): handover
 
+> **This folder follows DayCal 3.2.** The Linux version lives on in its own project, [DayCal for Omarchy](https://github.com/doelemanrobert-wq/omarchy-daycal). DayCal 4 has a new drawing engine, so the files in `engine/` named below are no longer there. You can still see them in version 3.2 (tag `v3.2`). The texts for 3.2 are in `texts/`.
+
 Working notes for Claude Code, and useful for anyone who wants to help with the Linux version.
 
 Read this first, then `../README.md` and the files in `../engine/`. The Mac app is finished. The Linux version has not been started.

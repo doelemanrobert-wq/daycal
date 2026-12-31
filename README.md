@@ -1,19 +1,22 @@
 # DayCal
 
-**A calendar daily wallpaper app.** A small macOS menu bar app that gives you a new wallpaper every day. Each one shows the date, a quote and its own paper cut-out scene, somewhere between Swiss posters and Bauhaus.
+**A calendar daily wallpaper app.** A small macOS menu bar app that gives you a new wallpaper every day: the date, a quote or a fact, and a flat, playful design inspired by Bauhaus and Swiss posters. Your Mac makes its own year, so hardly anyone has the same wallpaper as you.
 
-![Eight of the wallpapers](docs/preview.jpg)
+![Nine of the wallpapers](docs/preview.jpg)
 ![The same days in dark mode](docs/preview-dark.jpg)
 
 ## What it does
 
-- Keeps going every year: each year is shuffled differently, and Easter, the seasons, King's Day and leap days land on the right date
-- Draws each wallpaper on your Mac, so there are no image files in the app and it works offline
-- Fits the shape of every connected screen: 5120 pixels wide for 21:9 and 32:9 ultrawide, 3840 pixels wide for 16:9, 16:10 and MacBook screens
+- **Your own year:** DayCal combines scenes, patterns, colors and layouts at random on your Mac. Special days, such as Easter, King's Day and the first day of spring, stay on the right date
+- **Not your taste today?** Choose **New wallpaper for today**, as often as you like, or **Shuffle my year** for a completely new set
+- **Eight fonts:** Helvetica Neue, Questrial, Plus Jakarta Sans, Montserrat, Ubuntu, Lora, Merriweather and Poiret One
+- **Quotes, facts, both or none.** Every fact was [checked against a source](engine/facts-sources.md)
+- **Show or hide** the day, the date and the day count
 - Has a light and a dark version of every day, and follows the Mac's appearance
-- Updates all open Spaces
-- Can hide the day count and the quote
+- Fits the shape of every connected screen, from MacBook to 32:9 ultrawide, and updates all open Spaces
 - Remembers your own wallpaper and can put it back, from the menu or when you quit
+
+**Private by design.** DayCal works on your Mac. No tracking, no account. It only goes online to check once a day if there is a new version, and you can switch that off. It never downloads or installs anything itself.
 
 ## Download
 
@@ -49,12 +52,15 @@ macOS can only set the wallpaper of the Space in view. To update the others, the
 
 | Folder | What is in it |
 | --- | --- |
-| `app/` | The menu bar app: setting, restoring and caching wallpapers |
-| `engine/` | The drawing engine: scenes, palettes, dark mode, layout per screen shape |
-| `linux/` | The first Linux version. It now has its own project: [DayCal for Omarchy](https://github.com/doelemanrobert-wq/omarchy-daycal) |
-| `engine/quotes.txt` | The quotes, grouped by scene |
-| `engine/calendar.swift` | Finds the special days of any year |
-| `engine/specials.txt` | Special days, with their own scene, colors and quote |
+| `app/` | The menu bar app: menu, setting, restoring and caching wallpapers |
+| `app/Updates.swift` | The version check, the only part that goes online. `app/check-network.sh` makes the build fail if any other part tries to |
+| `engine/figures.swift`, `figures2.swift` | The drawings, including the special days |
+| `engine/patterns.swift` | The repeating patterns |
+| `engine/palettes.swift`, `fonts.swift` | The color sets, light and dark, and the fonts |
+| `engine/compose.swift` | Puts together the random year and lays out each day for every screen shape |
+| `engine/quotes.txt`, `facts.txt` | The quotes and facts, grouped by subject |
+| `engine/specials.txt`, `calendar.swift` | The special days, and how to find them in any year |
+| `linux/` | The first Linux version, based on DayCal 3.2. It now has its own project: [DayCal for Omarchy](https://github.com/doelemanrobert-wq/omarchy-daycal) |
 
 Raise `Painter.version` in `app/Painter.swift` when you change a design, so older drawings are not reused.
 
@@ -70,6 +76,16 @@ These do not change your desktop:
 ./DayCal.app/Contents/MacOS/DayCal --selftest /tmp
 ```
 
+```bash
+./DayCal.app/Contents/MacOS/DayCal --update-test
+```
+
+And the drawing engine, which checks random years for repeats and draws every day in every shape:
+
+```bash
+cd engine && swiftc -O *.swift -o /tmp/render && /tmp/render --check && /tmp/render --draw-all 1
+```
+
 ## Contribute
 
 Everyone is welcome to use DayCal, change it, share it and help make it better. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -80,5 +96,6 @@ Free for everyone, but **don't turn it into a business**:
 
 - **Code:** [PolyForm Noncommercial 1.0.0](LICENSE.md). Use, change and share it for any noncommercial purpose.
 - **Quotes, designs and images, including the wallpapers it draws:** [CC BY-NC-SA 4.0](LICENSE-ARTWORK.txt). Share and adapt them noncommercially, give credit, and share your version under the same license.
+- **Fonts:** the font files in `engine/fonts/` keep their own licenses, which are next to them: the SIL Open Font License, and the Ubuntu Font Licence for Ubuntu. Helvetica Neue is part of macOS and not included.
 
 The source is open for everyone to read and improve. Because commercial use is not allowed, this is formally called "source available" and not "open source" as the Open Source Initiative defines it.

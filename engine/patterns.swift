@@ -26,8 +26,8 @@ let patterns: [String: Pattern] = [
     cells(n, m, s) { i, j, x, y in let up = i % 2 == 0, h = [A, B, D][(i+j) % 3], cy = up ? y+s*0.75 : y+s*0.25; let e = (i, j) == odd
       fill(pie(x+s/2, cy, s/2, up ? 180 : 0, up ? 360 : 180), e ? C : h); fill(pie(x+s/2, cy, s/4, up ? 180 : 0, up ? 360 : 180), e ? D : G) } },
   "phases": Pattern(quotes: "phases", sizes: [216, 180]) { n, m, s, g in let odd = (g.i(n), g.i(m)), st = g.i(4)
-    cells(n, m, s) { i, j, x, y in let r = s*0.38, cx = x+s/2, cy = y+s/2, k = (i+j+st) % 5; fill(circ(cx, cy, r), (i, j) == odd ? C : A)
-      inside(circ(cx, cy, r)) { switch k { case 0: break; case 1: fill(circ(cx-r*0.75, cy, r*1.05), B); case 2: fill(box(cx-r, cy-r, r, 2*r), B); case 3: fill(box(cx-r, cy-r, 2*r, 2*r), B); fill(circ(cx+r*0.75, cy, r*1.05), (i, j) == odd ? C : A); default: fill(circ(cx, cy, r), D) } } } },
+    cells(n, m, s) { i, j, x, y in let r = s*0.38, cx = x+s/2, cy = y+s/2, k = (i+j+st) % 5; let h = (i, j) == odd ? C : A; fill(circ(cx, cy, r), k == 4 ? D : k == 3 ? B : h)
+      inside(circ(cx, cy, r)) { switch k { case 0: break; case 1: fill(circ(cx-r*0.75, cy, r*1.05), B); case 2: fill(box(cx-r, cy-r, r, 2*r), B); case 3: fill(circ(cx+r*0.75, cy, r*1.05), h); default: break } } } },
   "peaks": Pattern(quotes: "mountains", sizes: [180, 216, 135]) { n, m, s, g in let odd = (g.i(n), g.i(m))
     cells(n, m, s) { i, j, x, y in let e = (i, j) == odd, h = [A, B, D, A, C][(i+j*2) % 5]; if e { fill(circ(x+s/2, y+s/2, s*0.36), C) } else { fill(poly([(x, y+s), (x+s/2, y), (x+s/2, y+s)]), h); fill(poly([(x+s, y+s), (x+s/2, y), (x+s/2, y+s)]), mix(h, coal, 0.22)) } } },
   "strings": Pattern(quotes: "strings", sizes: [360, 270]) { n, m, s, g in   // straight lines that make a curve
