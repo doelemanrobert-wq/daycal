@@ -56,6 +56,7 @@ macOS can only set the wallpaper of the Space in view. To update the others, the
 | `app/Updates.swift` | The version check, the only part that goes online. `app/check-network.sh` makes the build fail if any other part tries to |
 | `engine/figures.swift`, `figures2.swift` | The drawings, including the special days |
 | `engine/patterns.swift` | The repeating patterns |
+| `engine/canvas.swift` | The full-screen scenes, for when all text is hidden |
 | `engine/palettes.swift`, `fonts.swift` | The color sets, light and dark, and the fonts |
 | `engine/compose.swift` | Puts together the random year and lays out each day for every screen shape |
 | `engine/quotes.txt`, `facts.txt` | The quotes and facts, grouped by subject |
